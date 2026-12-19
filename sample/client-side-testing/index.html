@@ -1,0 +1,1118 @@
+<!doctype html>
+<html lang="ms" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kucing TTS 1M — Malay text-to-speech in your browser | Suarify</title>
+  <meta name="description" content="Kucing TTS — lightweight Malay (Bahasa Melayu) text-to-speech, sub-1 MB ONNX voices, runs in your browser with WebGPU or on one CPU thread. No API key, no server." />
+  <meta name="keywords" content="kucing tts, malay tts, bahasa melayu text to speech, suarify, kitten tts malay, onnx tts, browser tts, webgpu, malaysian voice" />
+  <meta name="author" content="Suarify" />
+  <meta name="theme-color" content="#123f4d" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://suarify.github.io/kucing-tts-1m-js/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Kucing TTS by Suarify" />
+  <meta property="og:title" content="Kucing TTS — lightweight Malay text-to-speech" />
+  <meta property="og:description" content="Compact Malay voices in your browser. No GPU, no API key, nothing leaves your device." />
+  <meta property="og:url" content="https://suarify.github.io/kucing-tts-1m-js/" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/suarify/kucing-tts-js/main/sample/client-side-testing/kucing-logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Kucing TTS — Malay text-to-speech" />
+  <meta name="twitter:description" content="Sub-1 MB Malay voices that run on a browser tab or one CPU thread." />
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/suarify/kucing-tts-js/main/sample/client-side-testing/kucing-logo.png" />
+  <link rel="icon" type="image/png" sizes="256x256" href="./favicon.png" />
+  <link rel="apple-touch-icon" sizes="256x256" href="./favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root, :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f5f8fa; --card: #fff; --ink: #173042; --muted: #5c7484;
+      --line: #d9e5ec; --accent: #0f9b9b; --accent-soft: #e4f6f5;
+      --code-bg: #10232f; --code-ink: #d9ecf2;
+      font-family: 'Outfit', system-ui, sans-serif;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg:#0d1b26; --card:#142735; --ink:#e6f1f6; --muted:#9db1bf; --line:#274055; --accent:#45d6cf; --accent-soft:#173d42; --code-bg:#08151e;
+    }
+    .theme-toggle { position:fixed; top:12px; right:12px; z-index:70; width:40px; height:40px; padding:0; font-size:1.1rem; border-radius:50%; box-shadow:0 4px 16px #0002; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:radial-gradient(1200px 600px at 10% -10%, var(--accent-soft), transparent 60%), var(--bg); color:var(--ink); line-height:1.55; min-height:100vh; }
+    .wrap { max-width:900px; margin:0 auto; padding:32px 20px 72px; }
+    .topbar { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 20px; margin-bottom:20px; box-shadow:0 8px 26px #0a2b3a0d; }
+    .topbar h2 { margin:0 0 10px; }
+    .topbar-row { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .topbar a { color:var(--accent); font-weight:600; text-decoration:none; }
+    .topbar a:hover { text-decoration:underline; }
+    .install { display:flex; align-items:center; gap:8px; }
+    .install code { background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 10px; font-family:'JetBrains Mono',monospace; font-size:.8rem; }
+    .install button { padding:6px 10px; font-size:.78rem; }
+    .install code { cursor:pointer; user-select:all; }
+    .source-links { display:flex; gap:8px; margin-top:8px; }
+    .source-links a { position:relative; display:grid; place-items:center; width:34px; height:34px; border-radius:50%; border:1px solid var(--line); background:var(--bg); color:var(--teal-d); }
+    .source-links img { width:20px; height:20px; display:block; }
+    .source-links a:hover { background:var(--tint); border-color:var(--teal); }
+    .source-links a::after { content:attr(title); position:absolute; top:40px; left:50%; transform:translateX(-50%); white-space:nowrap; background:var(--navy); color:#fff; font-size:.7rem; border-radius:6px; padding:4px 8px; opacity:0; pointer-events:none; transition:opacity .15s; }
+    .source-links a:hover::after { opacity:1; }
+    .skill-btn { margin-left:6px; padding:6px 12px; font-size:.75rem; border-radius:99px; border:1px solid var(--line); background:var(--bg); color:var(--teal-d); cursor:pointer; }
+    #logDetails { border:0; box-shadow:none; margin:12px 0 0; background:transparent; }
+    #logDetails > summary { padding:8px 0; font-size:.9rem; }
+    .quickstart { margin-top:12px; position:relative; }
+    .quickstart > button { position:absolute; right:10px; top:10px; font-size:.74rem; padding:5px 9px; }
+    .quickstart pre { padding-right:76px; }
+    .brand { display:flex; align-items:center; gap:16px; }
+    .brand img { width:54px; height:54px; flex:none; border-radius:14px; border:1px solid var(--line); }
+    .brand a { color:var(--accent); font-weight:600; text-decoration:none; }
+    .brand a:hover { text-decoration:underline; }
+    .hero { display:flex; align-items:center; gap:18px; margin-bottom:26px; }
+    .hero img { width:76px; height:76px; flex:none; border-radius:18px; padding:6px; background:var(--card); border:1px solid var(--line); box-shadow:0 10px 30px #0a2b3a18; }
+    .eyebrow { margin:0; color:var(--accent); font-weight:600; font-size:.82rem; letter-spacing:.12em; text-transform:uppercase; }
+    h1 { font-family:'Sora',sans-serif; font-size:1.75rem; margin:2px 0; letter-spacing:-.02em; }
+    h2 { font-family:'Sora',sans-serif; font-size:1rem; margin:0 0 12px; }
+    h3 { font-size:.92rem; margin:0; font-weight:600; }
+    .sub, .note, .muted { color:var(--muted); font-size:.88rem; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; margin-bottom:18px; box-shadow:0 8px 26px #0a2b3a0d; }
+    label { display:block; font-weight:500; font-size:.9rem; color:var(--muted); }
+    textarea, select, input[type=range] { width:100%; font:inherit; margin-top:6px; }
+    textarea, select { padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--ink); font-family:'Outfit',sans-serif; }
+    textarea { min-height:104px; resize:vertical; }
+    textarea:disabled, select:disabled, input:disabled { opacity:.55; cursor:not-allowed; }
+    .row { display:grid; grid-template-columns:1fr 1fr .8fr 1fr; gap:14px; margin:14px 0; }
+    button { font:600 .9rem 'Outfit',sans-serif; padding:9px 16px; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--ink); cursor:pointer; transition:transform .12s, border-color .12s; }
+    button:hover:not(:disabled) { transform:translateY(-1px); border-color:var(--accent); }
+    button:disabled { opacity:.5; cursor:not-allowed; }
+    button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .generate-row { display:flex; align-items:center; justify-content:flex-end; gap:14px; flex-wrap:wrap; margin-top:14px; }
+    .check { display:flex; align-items:center; gap:7px; font-size:.88rem; color:var(--muted); }
+    .check input { width:auto; margin:0; accent-color:var(--accent); }
+    .space-embed { margin-top:16px; }
+    .space-embed iframe { width:100%; height:520px; border:1px solid var(--line); border-radius:12px; background:#fff; }
+    .audio-out { margin-top:16px; padding:14px; border:1px solid var(--line); border-radius:12px; background:var(--bg); }
+    #wave { width:100%; height:74px; display:block; border-radius:8px; background:var(--card); }
+    .audio-meta { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:8px 0; }
+    .icon-btn { width:38px; height:38px; padding:0; font-size:1.1rem; border-radius:10px; flex:none; }
+    audio { width:100%; }
+    pre { background:var(--code-bg); color:var(--code-ink); border-radius:12px; padding:14px 16px; overflow:auto; font-family:'JetBrains Mono',monospace; font-size:.82rem; line-height:1.65; margin:0; font-variant-ligatures:none; }
+    #log { height:150px; white-space:pre-wrap; font-size:.57rem; line-height:1.5; }
+    .copied-label { font-size:.72rem; color:var(--teal-d); background:var(--tint); border-radius:999px; padding:2px 8px; }
+    .expr-tags { display:flex; flex-wrap:wrap; gap:5px; margin:8px 0 0; }
+    .expr-tags button { font-size:.75rem; padding:4px 10px; border-radius:99px; background:var(--tint); color:var(--teal-d); border:1px solid #cfeae6; }
+    .live-code { margin:12px 0 0; }
+    .live-code h3 { margin:0 0 6px; font:600 15px 'Kemplu','Nunito',sans-serif; color:var(--navy); }
+    details { border:1px solid var(--line); border-radius:16px; background:var(--card); padding:0; margin-bottom:18px; box-shadow:0 8px 26px #0a2b3a0d; }
+    details > summary { list-style:none; cursor:pointer; padding:16px 20px; font-family:'Sora',sans-serif; font-weight:600; display:flex; align-items:center; justify-content:flex-start; gap:12px; text-align:left; }
+    details > summary::-webkit-details-marker { display:none; }
+    details > summary::after { content:'+'; font-size:1.2rem; color:var(--accent); margin-left:auto; }
+    details[open] > summary::after { content:'−'; }
+    .details-body { padding:0 20px 20px; }
+    .tag { display:inline-block; font-family:'JetBrains Mono',monospace; font-size:.72rem; color:var(--accent); background:var(--accent-soft); border-radius:999px; padding:2px 9px; margin-left:8px; }
+    .snippet { margin-bottom:18px; }
+    .snippet-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:8px; }
+    .head-actions { display:flex; gap:6px; flex:none; }
+    .copy, .try { font-size:.78rem; padding:5px 11px; }
+    .try { border-color:var(--accent); color:var(--accent); }
+    .try:hover { background:var(--accent-soft); }
+    .purpose { margin:0 0 8px; color:var(--muted); font-size:.82rem; }
+    .fx-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; margin-top:12px; }
+    .fx-grid fieldset { border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin:0; }
+    .fx-grid legend { font-weight:600; font-size:.82rem; padding:0 6px; }
+    .fx-row { margin:8px 0; }
+    .fx-row .lbl { display:flex; justify-content:space-between; font-size:.76rem; }
+    .fx-row input { width:100%; accent-color:var(--accent); }
+    .fx-preview { width:100%; margin-top:10px; }
+    .voice-table { width:100%; border-collapse:collapse; font-size:.88rem; }
+    .voice-table td { border-top:1px solid var(--line); padding:9px 6px; vertical-align:top; }
+    .chip { display:inline-block; font-family:'JetBrains Mono',monospace; font-size:.72rem; background:var(--accent-soft); color:var(--accent); border-radius:999px; padding:2px 8px; margin:2px 3px 0 0; }
+    /* syntax colors */
+    .tok-keyword { color:#c792ea; } .tok-string { color:#c3e88d; } .tok-number { color:#f78c6c; }
+    .tok-comment { color:#7d94a3; font-style:italic; } .tok-fn { color:#82aaff; }
+    /* loading overlay — floats over only the text section */
+    .text-wrap { position:relative; }
+    .overlay { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:#0a1d28c9; backdrop-filter:blur(2px); border-radius:12px; z-index:5; padding:12px; }
+    .overlay[hidden] { display:none; }
+    .overlay-card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 18px; width:min(360px,100%); text-align:center; box-shadow:0 12px 32px #0004; }
+    .overlay-card img { width:62px; height:62px; object-fit:contain; }
+    .overlay-card h2 { font-size:1rem; margin:4px 0; }
+    .overlay-card p { color:var(--muted); font-size:.8rem; margin:4px 0 10px; }
+    .overlay-card pre { text-align:left; max-height:74px; overflow:auto; font-size:.68rem; margin-top:10px; }
+    .overlay-card .cancel { margin-top:8px; padding:5px 12px; font-size:.76rem; background:transparent; border:1px solid var(--line); border-radius:99px; color:var(--muted); }
+    /* --- styling inspired by the Kucing TTS Hugging Face Space --- */
+    @font-face { font-family:'Kemplu'; src:url('./Kemplu-W11G.otf') format('opentype'); font-display:swap; }
+    :root {
+      --navy:#123f4d; --navy2:#1c6b70; --teal:#2b9b95; --teal-d:#16756f;
+      --tint:#e7f7f5; --line:#d7ecea; --ink:#173b45; --muted:#6b8b91;
+      --bg:#ffffff; --card:#ffffff; --accent:#2b9b95; --accent-soft:#e7f7f5;
+      font-family:'Nunito',system-ui,sans-serif;
+    }
+    body { background:#ffffff url('./brush.svg') no-repeat fixed center top; background-size:cover; font:16px/1.55 'Nunito',system-ui,sans-serif; }
+    .wrap { max-width:892px; }
+    .hero { padding-top:26px; }
+    .hero img.brand-cat { width:136px; height:136px; flex:none; border:1px solid var(--line); background:#fff; border-radius:50%; padding:12px; object-fit:contain; box-shadow:0 8px 24px rgba(28,107,112,.14); }
+    h1 { font:600 clamp(24px,4.4vw,34px)/1.05 'Kemplu','Nunito',sans-serif; color:var(--navy); }
+    .eyebrow { font:600 13px 'Kemplu','Nunito',sans-serif; letter-spacing:.14em; text-transform:uppercase; color:var(--teal-d); }
+    .sub { color:#4d6b73; font-size:13px; }
+    .card, details.card { border:1px solid var(--line); border-radius:22px; padding:18px; box-shadow:0 10px 30px rgba(28,107,112,.08); }
+    .card h2, details.card > summary { font:600 16px 'Kemplu','Nunito',sans-serif; color:var(--navy); text-align:left; }
+    details.card > summary::before { content:'+'; display:grid; place-items:center; width:22px; height:22px; border-radius:50%; background:var(--tint); color:var(--teal-d); font-weight:800; }
+    details.card[open] > summary::before { content:'−'; }
+    details.card > summary::after { display:none; }
+    textarea { border:2px solid var(--line); border-radius:12px; font-size:19px; min-height:122px; background:#fff; }
+    textarea:focus { border-color:var(--teal); outline:none; }
+    select { border:2px solid var(--line); border-radius:10px; background:#fff; font-size:14px; }
+    button.primary, button.primary:disabled { background:var(--teal); color:#fff; border:0; border-radius:12px; padding:12px 26px; font:600 16px 'Kemplu','Nunito',sans-serif; box-shadow:0 4px 14px rgba(31,154,154,.35); }
+    button.primary:hover:not(:disabled) { background:var(--teal-d); }
+    button:not(.primary) { border:2px solid var(--line); border-radius:10px; color:var(--navy); font:600 14px 'Nunito',sans-serif; }
+    button:not(.primary):hover { border-color:var(--teal); }
+    .chip { background:#eaf7f5; border:1px solid #cfeae6; color:var(--teal-d); border-radius:99px; padding:2px 9px; }
+    .tag { background:var(--tint); color:var(--teal-d); border-radius:99px; }
+    .voice-table td { border-top:1px solid var(--line); }
+    .fx-grid fieldset { border:1px solid #cfeae6; border-radius:14px; background:#eaf7f5; }
+    .fx-grid legend { font:700 12px 'Nunito',sans-serif; letter-spacing:.1em; text-transform:uppercase; color:var(--teal-d); }
+    #wave { border:1px solid var(--line); border-radius:12px; background:var(--bg); height:92px; }
+    pre { border-radius:14px; background:#10232f; }
+    .theme-toggle, .lang-toggle { border-radius:99px; background:#eaf7f5; border:1px solid #cfeae6; color:var(--teal-d); font:600 13px 'Kemplu','Nunito',sans-serif; display:grid; place-items:center; }
+    .lang-toggle { position:fixed; top:12px; right:60px; z-index:70; width:40px; height:40px; padding:0; box-shadow:0 4px 16px #0002; }
+    .reflinks { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+    .reflinks a { display:inline-block; background:var(--teal); color:#fff; text-decoration:none; font:600 14px 'Kemplu','Nunito',sans-serif; padding:9px 16px; border-radius:12px; }
+    .reflinks a.alt { background:#eaf7f5; color:var(--teal-d); border:1px solid #cfeae6; }
+    footer { background:linear-gradient(180deg,var(--tint),transparent); border-radius:0 0 16px 16px; padding:22px 16px 40px; margin-top:20px; text-align:center; color:var(--muted); font-size:13px; }
+    footer .footer-cat { width:64px; height:64px; object-fit:contain; display:block; margin:0 auto 8px; }
+    footer .footer-brand { font:700 15px 'Kemplu','Nunito',sans-serif; color:var(--teal-d); margin-bottom:6px; }
+    footer a { color:var(--teal-d); }
+    footer a { color:var(--teal-d); }
+    /* dark-mode contrast fixes for the Space-inspired light surfaces */
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg:#0a141d; --card:#111f2a; --ink:#e7eff5; --muted:#9db1bf;
+      --line:#22384a; --tint:#0f3a40; --navy:#dcebf4; --navy2:#5fd6d6;
+      --teal:#2fb8b8; --teal-d:#5fd6d6; --accent:#2fb8b8; --accent-soft:#0f3a40;
+      --code-bg:#08151e; --code-ink:#d9ecf2;
+    }
+    :root[data-theme="dark"] body { background-color:var(--bg); }
+    :root[data-theme="dark"] textarea,
+    :root[data-theme="dark"] select,
+    :root[data-theme="dark"] button:not(.primary),
+    :root[data-theme="dark"] .card,
+    :root[data-theme="dark"] details.card,
+    :root[data-theme="dark"] .fx-grid fieldset,
+    :root[data-theme="dark"] .overlay-card { background:#0d1a24; color:var(--ink); border-color:var(--line); }
+    :root[data-theme="dark"] h1,
+    :root[data-theme="dark"] .card h2,
+    :root[data-theme="dark"] details.card > summary,
+    :root[data-theme="dark"] .eyebrow,
+    :root[data-theme="dark"] .sub,
+    :root[data-theme="dark"] .note,
+    :root[data-theme="dark"] .muted { color:var(--ink); }
+    :root[data-theme="dark"] .chip,
+    :root[data-theme="dark"] .tag,
+    :root[data-theme="dark"] .reflinks a.alt,
+    :root[data-theme="dark"] .source-links a,
+    :root[data-theme="dark"] .theme-toggle { background:var(--tint); color:var(--teal-d); border-color:var(--line); }
+    :root[data-theme="dark"] button.primary { background:var(--teal); color:#04181c; }
+    :root[data-theme="dark"] .voice-table td { border-top-color:var(--line); }
+    :root[data-theme="dark"] .audio-out { background:#0d1a24; border-color:var(--line); }
+    :root[data-theme="dark"] footer { background:linear-gradient(180deg,var(--tint),transparent); color:var(--muted); }
+    @media (max-width:700px) { .row { grid-template-columns:1fr; } .hero img.brand-cat { width:104px; height:104px; padding:8px; } }
+  </style>
+
+  <script type="importmap">
+    { "imports": { "@huggingface/transformers": "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1",
+        "onnxruntime-web": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.21.0/+esm" } }
+  </script>
+</head>
+<body>
+  <button id="langToggle" class="lang-toggle" title="Bahasa Melayu / English" aria-label="Bahasa Melayu / English">EN</button>
+  <button id="themeToggle" class="theme-toggle" title="Toggle light / dark mode" aria-label="Toggle light / dark mode">
+    <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+  </button>
+
+  <div class="wrap">
+    <header class="hero">
+      <img class="brand-cat" src="./cat_animation_alpha.gif" alt="Animated Kucing cat" />
+      <div>
+        <p class="eyebrow">@suarify/kucing-tts-1m</p>
+        <h1>Kucing TTS browser test</h1>
+        <p class="sub" data-i18n="heroSub">Malay text to speech, fully on your device. ≈sub-1 MB ONNX · CPU-ready · no API key, no server.</p>
+      </div>
+    </header>
+
+    <div class="topbar">
+      <h2 data-i18n="getStarted">Get started</h2>
+      <div class="topbar-row">
+        <div class="source-links">
+          <a href="https://www.npmjs.com/package/@suarify/kucing-tts-1m" target="_blank" rel="noopener" title="npm package" aria-label="npm package">
+            <img src="./icons/npm.svg" alt="npm" />
+          </a>
+          <a href="https://github.com/suarify/kucing-tts-js" target="_blank" rel="noopener" title="GitHub repository" aria-label="GitHub repository">
+            <img src="./icons/github.svg" alt="GitHub" />
+          </a>
+          <a href="https://huggingface.co/spaces/Suarify/kucing-tts-web" target="_blank" rel="noopener" title="Hugging Face Space" aria-label="Hugging Face Space">
+            <img src="./icons/huggingface.svg" alt="Hugging Face" />
+          </a>
+          <button id="copySkill" class="skill-btn" title="Copy SKILL.md for AI agents">Copy SKILL.md</button>
+        </div>
+        <div class="install">
+          <code id="installCmd" title="Click to copy">npm i @suarify/kucing-tts-1m</code>
+          <span id="installCopied" class="copied-label" hidden>Copied</span>
+        </div>
+      </div>
+      <div class="quickstart">
+        <pre><code id="quickCode">import { speak } from '@suarify/kucing-tts-1m';
+
+const { wav } = await speak('Assalamualaikum, selamat pagi.', { voice: 'elena' });
+new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</code></pre>
+        <button id="copyQuick">Copy</button>
+        <p class="note" style="margin:10px 0 0">Python: <code>from kucing import Elena; audio = Elena('model.onnx')('Assalamualaikum, selamat pagi.')</code> &middot; <a href="https://github.com/suarify/kucing-tts-js/blob/main/sample/python/kucing_tts_example.py">full sample ↗</a></p>
+      </div>
+    </div>
+
+    <details id="tryDetails" class="card" open>
+      <summary data-i18n="tryIt">Try It</summary>
+      <div class="details-body">
+      <div class="text-wrap">
+        <label><span data-i18n="text">Text</span>
+          <textarea id="text" disabled spellcheck="false" autocorrect="off" autocapitalize="off">Assalamualaikum, selamat pagi.</textarea>
+        </label>
+        <div id="exprSamples" class="expr-tags" hidden></div>
+        <div id="exprTags" class="expr-tags" hidden></div>
+        <div id="loadOverlay" class="overlay" hidden>
+          <div class="overlay-card">
+            <img src="./cat_eating_rice.gif" alt="Cat eating rice while the model loads" />
+            <h2>Load the model</h2>
+            <p>Text unlocks when ready · first download ~8.5 MB</p>
+            <button id="overlayLoad" class="primary">Load model</button>
+            <button id="overlayCancel" class="cancel" title="Dismiss (Esc)">Cancel</button>
+            <pre id="overlayLog">Waiting…</pre>
+            <p id="hfFallback" class="note" hidden>Local WASM/WebGPU cannot run this model. Use the working <a href="https://huggingface.co/spaces/Suarify/kucing-tts-web" target="_blank" rel="noopener">HF Space ↗</a>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <label><span data-i18n="speaker">Speaker</span>
+          <select id="voice" disabled>
+            <option value="seri">Seri — soft female</option>
+            <option value="arif">Arif — male</option>
+            <option value="gita">Gita — soft female</option>
+            <option value="danial">Danial — male</option>
+            <option value="elena">Elena — female · default</option>
+            <option value="omar">Omar — male</option>
+            <option value="eda">Eda — soft female</option>
+            <option value="gary">Gary — androgynous</option>
+          </select>
+        </label>
+        <label><span data-i18n="version">Version</span> <select id="version" disabled></select></label>
+        <label><span data-i18n="speed">Speed:</span> <span id="speedValue">1.0</span>
+          <input id="speed" type="range" min="0.5" max="2" step="0.1" value="1" disabled />
+        </label>
+      </div>
+
+      <details id="fxDetails">
+        <summary><span data-i18n="effects">Effects</span> <span class="tag">same knobs as the HF Space</span></summary>
+        <div class="details-body">
+          <p class="note">Choose a preset or move any slider. The generated code at the bottom follows these settings.</p>
+          <label>Preset
+            <select id="fxPreset"><option value="">Custom</option><option value="No effects">No effects</option></select>
+          </label>
+          <div id="fxWidget" class="fx-grid"></div>
+        </div>
+      </details>
+
+      <div class="generate-row">
+        <label class="check"><input id="useStream" type="checkbox" checked /> <span data-i18n="stream">Stream (recommended)</span></label>
+        <button id="generate" class="primary" disabled data-i18n="generate">Generate audio</button>
+      </div>
+
+      <div id="audioOut" class="audio-out" hidden>
+        <canvas id="wave" width="800" height="74"></canvas>
+        <div class="audio-meta">
+          <span id="duration" class="muted"></span>
+          <button id="downloadIcon" class="icon-btn" title="Download WAV" aria-label="Download WAV">⬇</button>
+        </div>
+        <audio id="player" controls></audio>
+      </div>
+
+      <div class="live-code">
+        <div class="snippet-head">
+          <h3 data-i18n="liveCodeTitle">Sample code for your settings</h3>
+          <button id="copyLive" class="copy" data-i18n="copy">Copy</button>
+        </div>
+        <pre><code id="liveCode"></code></pre>
+      </div>
+
+      <details id="logDetails">
+        <summary data-i18n="log">Log</summary>
+        <pre id="log">Ready - load the model to begin.</pre>
+      </details>
+      </div>
+    </details>
+
+    <details id="voiceDetails" class="card">
+      <summary data-i18n="voices">Available voices &amp; versions</summary>
+      <div class="details-body">
+        <p class="note">From <code>listVoices()</code> — the same speakers and versions as the Hugging Face Space.</p>
+        <div id="voiceList"></div>
+      </div>
+    </details>
+
+    <section class="card brand">
+      <img src="./suarify-logo.png" alt="Suarify logo" />
+      <div>
+        <h2 style="margin:0 0 4px" data-i18n="builtBy">Built by Suarify</h2>
+        <p class="note" style="margin:0">Original demo: <a href="https://huggingface.co/spaces/Suarify/kucing-tts-web" target="_blank" rel="noopener">Kucing TTS web Space ↗</a> · <a href="https://suarify.my" target="_blank" rel="noopener">suarify.my ↗</a></p>
+        <div class="reflinks">
+          <a href="https://huggingface.co/spaces/Suarify/kucing-tts-web" target="_blank" rel="noopener">Open HF Kucing Space ↗</a>
+          <a class="alt" href="https://github.com/suarify/kecil-tts-js" target="_blank" rel="noopener">Kecil TTS GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <details id="codeDetails">
+      <summary><span data-i18n="sampleCode">Sample code — click to expand</span> <span class="tag">copy &amp; try</span></summary>
+      <div class="details-body">
+        <p class="note">Every snippet has a <b>Try it</b> button that runs it and prints the result in the log above.</p>
+
+        <div class="snippet">
+          <div class="snippet-head"><h3>Basic start — load + play with stream</h3><div class="head-actions"><button class="try" data-run="code-basic">Try it</button><button class="copy" data-code="code-basic">Copy</button></div></div>
+          <p class="purpose">Loads the default model on first use, streams Malay text, joins the PCM chunks and plays the result — the most common integration.</p>
+          <pre><code id="code-basic">import { stream, concatFloat32, encodeWav, SAMPLE_RATE } from '@suarify/kucing-tts-1m';
+
+const chunks = [];
+for await (const pcm of stream('Selamat pagi, boleh saya bantu?', { voice: 'elena' })) {
+  chunks.push(pcm);
+}
+const audio = concatFloat32(chunks);
+const wav = encodeWav(audio, SAMPLE_RATE);
+new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</code></pre>
+        </div>
+
+        <div class="snippet">
+          <div class="snippet-head"><h3>listVoices() / listVersions()</h3><div class="head-actions"><button class="try" data-run="code-list">Try it</button><button class="copy" data-code="code-list">Copy</button></div></div>
+          <p class="purpose">Returns every speaker and published version so you can build voice/version selectors.</p>
+          <pre><code id="code-list">import { listVoices, listVersions } from '@suarify/kucing-tts-1m';
+
+const speakers = listVoices();
+const yatiVersions = listVersions('yati');
+const everyVersion = listVersions();</code></pre>
+        </div>
+
+        <div class="snippet">
+          <div class="snippet-head"><h3>downloadWav()</h3><div class="head-actions"><button class="try" data-run="code-download">Try it</button><button class="copy" data-code="code-download">Copy</button></div></div>
+          <p class="purpose">Saves rendered audio as a .wav file from a browser.</p>
+          <pre><code id="code-download">import { speak, downloadWav } from '@suarify/kucing-tts-1m';
+
+const { wav } = await speak('Selamat pagi.');
+downloadWav(wav, { filename: 'selamat-pagi.wav' });</code></pre>
+        </div>
+
+        <div class="snippet">
+          <div class="snippet-head"><h3>loadTTS()</h3><div class="head-actions"><button class="try" data-run="code-load">Try it</button><button class="copy" data-code="code-load">Copy</button></div></div>
+          <p class="purpose">Initializes and caches a model instance for repeated synthesis.</p>
+          <pre><code id="code-load">import { loadTTS, VOICE_VERSIONS } from '@suarify/kucing-tts-1m';
+
+const tts = await loadTTS({
+  voice: 'michael',
+  version: VOICE_VERSIONS.michael[0].id,
+  progressCallback: (p) =&gt; console.log(p.status, p.file),
+});</code></pre>
+        </div>
+
+        <div class="snippet">
+          <div class="snippet-head"><h3>speak()</h3><div class="head-actions"><button class="try" data-run="code-speak">Try it</button><button class="copy" data-code="code-speak">Copy</button></div></div>
+          <p class="purpose">Synthesizes a whole sentence at once and returns Float32 PCM plus a ready WAV.</p>
+          <pre><code id="code-speak">import { speak } from '@suarify/kucing-tts-1m';
+
+const { audio, sampleRate, wav } = await speak('Selamat pagi.', {
+  voice: 'nicole', version: 'v0.2 (latest)', speed: 1,
+});</code></pre>
+        </div>
+
+        <div class="snippet">
+          <div class="snippet-head"><h3>stream()</h3><div class="head-actions"><button class="try" data-run="code-stream">Try it</button><button class="copy" data-code="code-stream">Copy</button></div></div>
+          <p class="purpose">Yields audio piece by piece so playback can start before the whole sentence is rendered.</p>
+          <pre><code id="code-stream">import { stream, SAMPLE_RATE } from '@suarify/kucing-tts-1m';
+
+for await (const pcm of stream('Assalamualaikum, ini ujian.', { voice: 'firdaus' })) {
+  playChunk(pcm, SAMPLE_RATE);
+}</code></pre>
+        </div>
+
+        <div class="snippet">
+          <div class="snippet-head"><h3>speakPCM()</h3><div class="head-actions"><button class="try" data-run="code-pcm">Try it</button><button class="copy" data-code="code-pcm">Copy</button></div></div>
+          <p class="purpose">Collects a stream into raw Float32Array PCM without encoding a WAV.</p>
+          <pre><code id="code-pcm">import { speakPCM } from '@suarify/kucing-tts-1m';
+
+const { audio, sampleRate } = await speakPCM('Harganya RM12.50 ya.');</code></pre>
+        </div>
+
+        <div class="snippet">
+          <div class="snippet-head"><h3>encodeWav() / concatFloat32()</h3><div class="head-actions"><button class="try" data-run="code-wav">Try it</button><button class="copy" data-code="code-wav">Copy</button></div></div>
+          <p class="purpose">Concatenates PCM chunks and encodes them as 16-bit mono WAV.</p>
+          <pre><code id="code-wav">import { encodeWav, concatFloat32, SAMPLE_RATE } from '@suarify/kucing-tts-1m';
+
+const audio = concatFloat32([new Float32Array(24000), new Float32Array(12000)]);
+const wav = encodeWav(audio, SAMPLE_RATE);</code></pre>
+        </div>
+
+        <div class="snippet">
+          <div class="snippet-head"><h3>createG2P() / normalize()</h3><div class="head-actions"><button class="try" data-run="code-g2p">Try it</button><button class="copy" data-code="code-g2p">Copy</button></div></div>
+          <p class="purpose">Normalizes Malay text and converts it to phonemes and token ids (the model front end).</p>
+          <pre><code id="code-g2p">import { normalize, createG2P } from '@suarify/kucing-tts-1m';
+
+const text = normalize('Harga RM12.50, 3 hari lepas.');
+const g2p = createG2P();
+const phonemes = g2p.phonemize(text);
+const ids = g2p.tokens(phonemes);</code></pre>
+        </div>
+
+        <div class="snippet">
+          <div class="snippet-head"><h3>Kucing — lower-level class</h3><div class="head-actions"><button class="try" data-run="code-class">Try it</button><button class="copy" data-code="code-class">Copy</button></div></div>
+          <p class="purpose">Lower-level model class for direct control of phonemizing, synthesis and streaming.</p>
+          <pre><code id="code-class">import { Kucing } from '@suarify/kucing-tts-1m';
+
+const tts = await Kucing.load({ model: 'Suarify/kucing-tts-elena-0.2' });
+const { audio, sampleRate } = await tts.speak('Selamat malam.');</code></pre>
+        </div>
+
+        <div class="snippet">
+          <div class="snippet-head"><h3>Node.js server-side</h3><div class="head-actions"><button class="try" data-run="code-node">Try it</button><button class="copy" data-code="code-node">Copy</button></div></div>
+          <p class="purpose">Server-side Node 20+ usage; writes the WAV with node:fs.</p>
+          <pre><code id="code-node">import { speak } from '@suarify/kucing-tts-1m';
+import { writeFileSync } from 'node:fs';
+
+const { wav } = await speak('Assalamualaikum, selamat pagi.', { voice: 'elena' });
+writeFileSync('out.wav', Buffer.from(wav));</code></pre>
+        </div>
+
+        <div class="snippet">
+          <div class="snippet-head"><h3>applyEffects() — with live preview</h3><div class="head-actions"><button class="try" data-run="code-fx">Try it</button><button class="copy" data-code="code-fx">Copy</button></div></div>
+          <p class="purpose">Applies the HF Space effect chain — tone, exciter, doubling/chorus, echo, room and limiter — to audio.</p>
+          <pre><code id="code-fx">import { speak, applyEffects } from '@suarify/kucing-tts-1m';
+
+const { audio, sampleRate } = await speak('Selamat malam.', {
+  voice: 'elena', effects: { preset: 'Warm + presence' },
+});
+const shaped = applyEffects(audio, { sampleRate, effects: { preset: 'Warm + presence' } });</code></pre>
+          <audio id="fxPreview" class="fx-preview" controls></audio>
+          <p class="note">Press <b>Try it</b> to render the snippet and hear it here.</p>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <footer>
+    <img class="footer-cat" src="./cat_running.gif" alt="Running Kucing cat" />
+    <div class="footer-brand" data-i18n="builtBy">Built by Suarify</div>
+    <a href="https://suarify.my" target="_blank" rel="noopener">suarify.my ↗</a>
+    <div style="margin-top:8px">
+      Styled after the <a href="https://huggingface.co/spaces/Suarify/kucing-tts-web" target="_blank" rel="noopener">Kucing TTS HF Space</a> ·
+      companion library: <a href="https://github.com/suarify/kecil-tts-js" target="_blank" rel="noopener">@suarify/kecil-tts on GitHub</a> ·
+      package: <a href="https://www.npmjs.com/package/@suarify/kucing-tts-1m" target="_blank" rel="noopener">@suarify/kucing-tts-1m</a>
+    </div>
+  </footer>
+
+  <script type="module">
+    import {
+      loadTTS, speak, stream, speakPCM, Kucing,
+      VOICES, VOICE_VERSIONS, resolveModel, SAMPLE_RATE,
+      encodeWav, concatFloat32,
+      listVoices, listVersions,
+      normalize, createG2P,
+      listFxParameters, listFxPresets, applyEffects, downloadWav, EXP_STYLES, EXP_EVENTS,
+    } from '../../src/index.js';
+
+    const $ = (id) => document.getElementById(id);
+    const log = (msg) => {
+      $('log').textContent += `\n${msg}`;
+      $('log').scrollTop = $('log').scrollHeight;
+    };
+    const overlayLog = (msg) => {
+      $('overlayLog').textContent += `\n${msg}`;
+      $('overlayLog').scrollTop = $('overlayLog').scrollHeight;
+    };
+
+    let currentWav = null;
+    let lastAudio = null;
+    let modelReady = false;
+    // Always start in light mode; the toggle only changes the current session.
+    document.documentElement.dataset.theme = 'light';
+    $('themeToggle').addEventListener('click', () => {
+      const isDark = document.documentElement.dataset.theme === 'dark';
+      const next = isDark ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      $('iconMoon').style.display = next === 'dark' ? 'none' : 'grid';
+      $('iconSun').style.display = next === 'dark' ? 'grid' : 'none';
+      if (lastAudio) drawWave(lastAudio);
+    });
+
+    // ---- Bahasa Melayu / English UI ----
+    const I18N = {
+      ms: {
+        heroSub: 'Teks-ke-pertuturan Melayu, semuanya pada peranti anda. ≈sub-1 MB ONNX · 3.65M parameter · CPU-ready · tanpa API key, tanpa server.',
+        getStarted: 'Mulakan', tryIt: 'Cuba', text: 'Teks', speaker: 'Suara', version: 'Versi',
+        speed: 'Kelajuan:', effects: 'Kesan', stream: 'Strim (disyorkan)', generate: 'Jana audio',
+        liveCodeTitle: 'Kod sampel untuk tetapan anda', copy: 'Salin', log: 'Log',
+        voices: 'Suara & versi tersedia', builtBy: 'Dibina oleh Suarify',
+        sampleCode: 'Kod sampel — klik untuk kembang',
+      },
+      en: {
+        heroSub: 'Malay text to speech, fully on your device. ≈sub-1 MB ONNX · CPU-ready · no API key, no server.',
+        getStarted: 'Get started', tryIt: 'Try It', text: 'Text', speaker: 'Speaker', version: 'Version',
+        speed: 'Speed:', effects: 'Effects', stream: 'Stream (recommended)', generate: 'Generate audio',
+        liveCodeTitle: 'Sample code for your settings', copy: 'Copy', log: 'Log',
+        voices: 'Available voices & versions', builtBy: 'Built by Suarify',
+        sampleCode: 'Sample code — click to expand',
+      },
+    };
+    let uiLang = 'ms';
+    const tr = (key) => I18N[uiLang][key] || key;
+    function applyLang(lang) {
+      uiLang = lang;
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = tr(el.dataset.i18n); });
+      $('langToggle').textContent = lang === 'ms' ? 'EN' : 'BM';
+    }
+    $('langToggle').addEventListener('click', () => applyLang(uiLang === 'ms' ? 'en' : 'ms'));
+
+    // ---- Voice catalogue ----
+    const voices = listVoices();
+    const table = document.createElement('table');
+    table.className = 'voice-table';
+    for (const v of voices) {
+      const tr = document.createElement('tr');
+      const name = document.createElement('td');
+      name.innerHTML = `<b>${v.name}</b><br><span class="note">${v.sub}</span>`;
+      const versions = document.createElement('td');
+      for (const ver of v.versions) {
+        const chip = document.createElement('span');
+        chip.className = 'chip';
+        chip.textContent = ver.label;
+        chip.title = ver.id;
+        versions.appendChild(chip);
+      }
+      tr.append(name, versions);
+      table.appendChild(tr);
+    }
+    $('voiceList').appendChild(table);
+
+    const BASE_KEYS = ['seri', 'arif', 'gita', 'danial', 'elena', 'omar', 'eda', 'gary'];
+    $('voice').innerHTML = '';
+    for (const key of BASE_KEYS) {
+      const v = voices.find((x) => x.key === key);
+      const o = document.createElement('option');
+      o.value = key;
+      o.textContent = `${v.name} — ${v.sub}`;
+      $('voice').appendChild(o);
+    }
+    $('voice').value = 'elena';
+
+    // Expression is presented as a version, e.g. "Elena" or "Elena-with-expression".
+    function fillVersions() {
+      const key = $('voice').value;
+      const base = voices.find((x) => x.key === key);
+      const exp = voices.find((x) => x.key === `${key}_expression`);
+      $('version').innerHTML = '';
+      const add = (id, label) => {
+        const o = document.createElement('option');
+        o.value = id;
+        o.textContent = label;
+        $('version').appendChild(o);
+      };
+      add(base.versions[0].id, base.name);
+      if (exp) add(exp.versions[0].id, `${base.name}-with-expression`);
+    }
+
+    function isExpression() {
+      return ($('version').selectedOptions[0]?.textContent || '').includes('with-expression');
+    }
+    const EX_EXP = [
+      '[sedih] Aduh, sedihnya saya dengar berita tu...',
+      '[keliru] Eh, saya pun tak faham... apa maksud awak tadi?',
+      '[kecewa] Saya kecewa sangat dengan hasilnya.',
+      '[marah] Awak jangan buat macam tu lagi!',
+      '[takut] Eh, saya takut... lampu tu padam tadi.',
+      '[terkejut] Wah, betul ke? Saya terkejut!',
+      '[gembira] Wah, seronoknya! Saya gembira sangat!',
+      '[tenang] Ambil masa, semua akan okay.',
+      '[penat] Aduh, saya penat... dah lari tadi.'
+    ];
+    function updateExprTags() {
+      const box = $('exprTags');
+      const samples = $('exprSamples');
+      box.innerHTML = '';
+      samples.innerHTML = '';
+      if (!isExpression()) { box.hidden = true; samples.hidden = true; return; }
+      for (const sentence of EX_EXP) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = sentence.slice(0, 30) + '…';
+        b.title = sentence;
+        b.addEventListener('click', () => { $('text').value = sentence; updateLiveCode(); });
+        samples.appendChild(b);
+      }
+      samples.hidden = false;
+      for (const tag of [...Object.keys(EXP_STYLES), ...EXP_EVENTS]) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = `[${tag}]`;
+        b.title = 'Insert expression tag into the text';
+        b.addEventListener('click', () => {
+          const ta = $('text');
+          ta.value += ` [${tag}]`;
+          ta.focus();
+          updateLiveCode();
+        });
+        box.appendChild(b);
+      }
+      box.hidden = false;
+    }
+    function updateLiveCode() {
+      const model = $('version').value;
+      const speed = Number($('speed').value);
+      const literal = effectsLiteral();
+      const body = $('useStream').checked
+        ? `const chunks = [];\nfor await (const pcm of stream(text, { model: '${model}', speed: ${speed}, effects: ${literal} })) chunks.push(pcm);\nconst wav = encodeWav(concatFloat32(chunks), SAMPLE_RATE);`
+        : `const { wav } = await speak(text, { model: '${model}', speed: ${speed}, effects: ${literal} });`;
+      const code = `import { ${$('useStream').checked ? 'stream, concatFloat32, encodeWav, SAMPLE_RATE' : 'speak'} } from '@suarify/kucing-tts-1m';
+
+const text = ${JSON.stringify($('text').value)};
+${body}
+`;
+      const el = $('liveCode');
+      el.dataset.raw = code;
+      el.innerHTML = highlight(code);
+    }
+    $('voice').addEventListener('change', () => { fillVersions(); updateExprTags(); updateLiveCode(); requireLoad(); });
+    $('version').addEventListener('change', () => { updateExprTags(); updateLiveCode(); requireLoad(); });
+    fillVersions();
+
+    // ---- Effects widget ----
+    const fxParams = listFxParameters();
+    const presets = listFxPresets();
+    const inputs = {};
+    const defaults = {};
+    for (const group of fxParams) for (const p of group.params) defaults[p.key] = p.default;
+    for (const name of Object.keys(presets)) {
+      if (name === 'No effects') continue;
+      const o = document.createElement('option');
+      o.value = name;
+      o.textContent = name;
+      $('fxPreset').appendChild(o);
+    }
+    for (const group of fxParams) {
+      const fs = document.createElement('fieldset');
+      const legend = document.createElement('legend');
+      legend.textContent = group.group;
+      fs.appendChild(legend);
+      for (const p of group.params) {
+        const row = document.createElement('div');
+        row.className = 'fx-row';
+        const lbl = document.createElement('div');
+        lbl.className = 'lbl';
+        const value = document.createElement('span');
+        value.textContent = p.default;
+        lbl.append(document.createTextNode(p.label), value);
+        const input = document.createElement('input');
+        input.type = 'range';
+        input.min = p.min;
+        input.max = p.max;
+        input.step = p.step;
+        input.value = p.default;
+        input.addEventListener('input', () => {
+          value.textContent = input.value;
+          $('fxPreset').value = '';
+          updateFxCode();
+          updateLiveCode();
+        });
+        inputs[p.key] = { input, value };
+        row.append(lbl, input);
+        fs.appendChild(row);
+      }
+      $('fxWidget').appendChild(fs);
+    }
+    $('fxPreset').addEventListener('change', () => {
+      const values = presets[$('fxPreset').value] || {};
+      for (const group of fxParams) for (const p of group.params) {
+        const v = values[p.key] ?? p.default;
+        inputs[p.key].input.value = v;
+        inputs[p.key].value.textContent = v;
+      }
+      updateFxCode();
+      updateLiveCode();
+    });
+
+    function currentEffects() {
+      const values = {};
+      for (const p of fxParams.flatMap((g) => g.params)) values[p.key] = Number(inputs[p.key].input.value);
+      return $('fxPreset').value === 'No effects' ? 'No effects' : values;
+    }
+    function effectsLiteral() {
+      if (currentEffects() === 'No effects') return "'No effects'";
+      const preset = $('fxPreset').value;
+      const base = preset && presets[preset] ? presets[preset] : defaults;
+      const lines = [];
+      if (preset) lines.push(`  preset: '${preset}',`);
+      for (const p of fxParams.flatMap((g) => g.params)) {
+        const value = Number(inputs[p.key].input.value);
+        if (value !== (base[p.key] ?? p.default)) lines.push(`  ${p.key}: ${value},`);
+      }
+      if (!lines.length) lines.push('  // defaults');
+      return `{\n${lines.join('\n')}\n}`;
+    }
+    function updateFxCode() {
+      const literal = effectsLiteral();
+      const code = `import { speak, applyEffects } from '@suarify/kucing-tts-1m';
+
+const { audio, sampleRate } = await speak('Selamat malam.', {
+  voice: '${$('voice').value}',
+  model: '${$('version').value}',
+  speed: ${Number($('speed').value)},
+  effects: ${literal},
+});
+const shaped = applyEffects(audio, { sampleRate, effects: ${literal} });`;
+      const el = $('code-fx');
+      el.dataset.raw = code;
+      el.innerHTML = highlight(code);
+    }
+
+    $('speed').addEventListener('input', () => {
+      $('speedValue').textContent = $('speed').value;
+      updateFxCode();
+      updateLiveCode();
+    });
+    $('voice').addEventListener('change', updateFxCode);
+    $('useStream').addEventListener('change', updateLiveCode);
+    $('text').addEventListener('input', updateLiveCode);
+
+    // ---- Load overlay ----
+    let loadingModel = false;
+    let loadCancelled = false;
+    function cancelLoad() {
+      if ($('loadOverlay').hidden) return;
+      loadCancelled = true;
+      $('loadOverlay').hidden = true;
+      $('overlayLoad').disabled = false;
+      $('overlayLoad').textContent = 'Load model';
+      log('Loading dismissed — the model will still finish in the background.');
+    }
+    async function performLoad() {
+      if (modelReady || loadingModel) return;
+      loadingModel = true;
+      loadCancelled = false;
+      $('loadOverlay').hidden = !$('tryDetails').open;
+      $('hfFallback').hidden = true;
+      $('overlayLoad').disabled = true;
+      $('overlayLoad').textContent = 'Loading…';
+      const model = $('version').value;
+      overlayLog(`Loading ${$('version').selectedOptions[0].textContent}...`);
+      try {
+        await loadTTS({
+          voice: $('voice').value,
+          model,
+          progressCallback: (p) => {
+            if (p.status === 'progress' && p.file) overlayLog(`${p.file}: ${(p.progress ?? 0).toFixed(0)}%`);
+            else if (p.status !== 'done') overlayLog(`${p.status}: ${p.file ?? ''}`);
+          },
+        });
+        modelReady = true;
+        $('text').disabled = false;
+        $('voice').disabled = false;
+        $('version').disabled = false;
+        $('speed').disabled = false;
+        $('generate').disabled = false;
+        $('loadOverlay').hidden = true;
+      } catch (e) {
+        overlayLog(`ERROR: ${e.message}`);
+        $('overlayLoad').disabled = false;
+        $('overlayLoad').textContent = 'Try loading again';
+        $('hfFallback').hidden = false;
+      } finally {
+        loadingModel = false;
+      }
+    }
+    function requireLoad(reason = 'Model changed — load again to continue.') {
+      modelReady = false;
+      $('text').disabled = true;
+      $('voice').disabled = true;
+      $('version').disabled = true;
+      $('speed').disabled = true;
+      $('generate').disabled = true;
+      $('loadOverlay').hidden = !$('tryDetails').open;
+      $('overlayLoad').disabled = false;
+      $('overlayLoad').textContent = 'Load model';
+      overlayLog(reason);
+      if ($('tryDetails').open) performLoad();
+    }
+    $('tryDetails').addEventListener('toggle', () => {
+      if (!$('tryDetails').open) $('loadOverlay').hidden = true;
+      else if (!modelReady) performLoad();
+    });
+    $('overlayLoad').addEventListener('click', performLoad);
+    $('overlayCancel').addEventListener('click', cancelLoad);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !$('loadOverlay').hidden) cancelLoad();
+    });
+
+    // ---- Generate ----
+    function opts() {
+      return {
+        voice: $('voice').value,
+        model: $('version').value,
+        speed: Number($('speed').value),
+      };
+    }
+    function playAndShow(audio, sampleRate) {
+      lastAudio = audio;
+      currentWav = encodeWav(audio, sampleRate);
+      $('player').src = URL.createObjectURL(new Blob([currentWav], { type: 'audio/wav' }));
+      $('player').play().catch(() => log('Autoplay was blocked — press play in the audio control.'));
+      $('audioOut').hidden = false;
+      $('duration').textContent = `${(audio.length / sampleRate).toFixed(2)} s · ${audio.length.toLocaleString()} samples · ${sampleRate} Hz`;
+      drawWave(audio);
+    }
+    function drawWave(audio) {
+      const canvas = $('wave');
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width = canvas.clientWidth || 800;
+      const h = canvas.height = 74;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = getComputedStyle(document.body).getPropertyValue('--card').trim() || '#fff';
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = getComputedStyle(document.body).getPropertyValue('--accent').trim() || '#0f9b9b';
+      const per = Math.max(1, Math.floor(audio.length / w));
+      for (let x = 0; x < w; x++) {
+        let peak = 0;
+        const start = x * per;
+        for (let i = 0; i < per && start + i < audio.length; i++) peak = Math.max(peak, Math.abs(audio[start + i]));
+        const bar = Math.max(1, peak * (h - 8));
+        ctx.fillRect(x, (h - bar) / 2, 1, bar);
+      }
+    }
+    // Parse [style] / [event] tags the same way the HF Space does.
+    function expressionParts(text) {
+      const out = [];
+      let style = null;
+      let buf = '';
+      const flush = () => { if (buf.trim()) out.push({ type: 'speech', text: buf.trim(), style }); buf = ''; };
+      const re = /\[([^\]]+)\]/g;
+      let m, last = 0;
+      while ((m = re.exec(text))) {
+        buf += text.slice(last, m.index);
+        last = re.lastIndex;
+        const tag = m[1].trim().toLowerCase();
+        if (EXP_STYLES[tag]) { flush(); style = tag; }
+        else if (EXP_EVENTS.includes(tag)) { flush(); out.push({ type: 'event', tag }); }
+        else buf += m[0];
+      }
+      buf += text.slice(last);
+      flush();
+      return out;
+    }
+    async function loadEventClip(tag) {
+      const url = `https://huggingface.co/Suarify/kucing-tts-1m/resolve/main/voices/${voiceBase()}/events/${tag}.wav`;
+      const buffer = await (await fetch(url)).arrayBuffer();
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const decoded = await ctx.decodeAudioData(buffer);
+      return decoded.getChannelData(0);
+    }
+    async function renderAudio() {
+      const raw = $('text').value;
+      const items = isExpression() ? expressionParts(raw) : [{ type: 'speech', text: raw, style: null }];
+      const chunks = [];
+      const gap = new Float32Array(Math.round(0.12 * SAMPLE_RATE));
+      for (const item of items) {
+        if (item.type === 'event') {
+          const clip = await loadEventClip(item.tag);
+          chunks.push(gap.slice(), clip);
+          continue;
+        }
+        if ($('useStream').checked) {
+          for await (const c of stream(item.text, { ...opts(), style: item.style })) chunks.push(c);
+        } else {
+          const r = await speak(item.text, { ...opts(), style: item.style });
+          chunks.push(r.audio);
+        }
+      }
+      let audio = concatFloat32(chunks);
+      if (currentEffects() !== 'No effects') {
+        audio = applyEffects(audio, { sampleRate: SAMPLE_RATE, effects: currentEffects() });
+      }
+      return { audio, chunks: chunks.length };
+    }
+    $('generate').addEventListener('click', async () => {
+      if (!modelReady) return;
+      $('generate').disabled = true;
+      try {
+        const t0 = performance.now();
+        const { audio, chunks } = await renderAudio();
+        playAndShow(audio, SAMPLE_RATE);
+        log(`${isExpression() ? 'Rendered expression' : 'Rendered'} ${chunks} chunks in ${((performance.now() - t0) / 1000).toFixed(1)}s`);
+      } catch (e) {
+        log(`ERROR: ${e.message}`);
+        console.error(e);
+      } finally {
+        $('generate').disabled = false;
+      }
+    });
+    $('downloadIcon').addEventListener('click', () => {
+      if (!currentWav) return log('Generate audio first.');
+      downloadWav(currentWav, { filename: 'kucing-tts.wav' });
+      log('Downloaded kucing-tts.wav');
+    });
+
+    // ---- Try-it runners ----
+    const TEST_TEXT = 'Selamat malam, ini ujian.';
+    const playResult = (audio, sampleRate, target = 'player') => {
+      $(target).src = URL.createObjectURL(new Blob([encodeWav(audio, sampleRate)], { type: 'audio/wav' }));
+    };
+    const describe = (r) => {
+      if (r == null) return '';
+      if (typeof r === 'string') return r;
+      if (r.audio) return `${r.audio.length} samples @ ${r.sampleRate} Hz`;
+      return JSON.stringify(r, null, 2);
+    };
+    const MODEL_RUNNERS = new Set(['code-basic', 'code-download', 'code-load', 'code-speak', 'code-stream', 'code-pcm', 'code-class', 'code-fx']);
+    const runners = {
+      'code-basic': async () => {
+        const { audio, chunks } = await renderAudio();
+        playResult(audio, SAMPLE_RATE);
+        return { audio, sampleRate: SAMPLE_RATE, chunks };
+      },
+      'code-list': async () => ({ speakers: listVoices().map((x) => `${x.name}: ${x.versions.length}`) }),
+      'code-download': async () => {
+        const r = await speak(TEST_TEXT, opts());
+        downloadWav(r.wav, { filename: 'try-download.wav' });
+        return { message: 'triggered try-download.wav' };
+      },
+      'code-load': async () => {
+        const tts = await loadTTS(opts());
+        return { device: tts.device, model: $('version').selectedOptions[0].textContent };
+      },
+      'code-speak': async () => {
+        const { audio, chunks } = await renderAudio();
+        playResult(audio, SAMPLE_RATE);
+        return { audio, sampleRate: SAMPLE_RATE, chunks };
+      },
+      'code-stream': async () => {
+        const { audio, chunks } = await renderAudio();
+        return { chunks, samples: audio.length };
+      },
+      'code-pcm': async () => {
+        const { audio } = await renderAudio();
+        return { audio, sampleRate: SAMPLE_RATE };
+      },
+      'code-wav': async () => {
+        const audio = new Float32Array(24000);
+        for (let i = 0; i < audio.length; i++) audio[i] = Math.sin(i / 12) * 0.3;
+        return { wavBytes: encodeWav(audio, SAMPLE_RATE).byteLength };
+      },
+      'code-g2p': async () => {
+        const text = normalize('Harga RM12.50, 3 hari lepas.');
+        const g2p = createG2P();
+        return { text, phonemes: g2p.phonemize(text) };
+      },
+      'code-class': async () => {
+        const tts = await loadTTS(opts());
+        return { samples: (await tts.speak('Selamat malam.')).audio.length, device: tts.device };
+      },
+      'code-node': async () => ({ message: 'Node-only snippet. Run: node sample/node-server-testing/server.mjs' }),
+      'code-fx': async () => {
+        const { audio, chunks } = await renderAudio();
+        playResult(audio, SAMPLE_RATE, 'fxPreview');
+        return { audio, sampleRate: SAMPLE_RATE, chunks };
+      },
+    };
+    document.querySelectorAll('.try').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const id = btn.dataset.run;
+        const label = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'Running…';
+        try {
+          if (MODEL_RUNNERS.has(id) && !modelReady) await performLoad();
+          log(`[Try it: ${id}]\n${describe(await runners[id]())}`);
+        }
+        catch (e) { log(`[Try it: ${id}] ERROR: ${e.message}`); console.error(e); }
+        finally { btn.disabled = false; btn.textContent = label; }
+      });
+    });
+
+    // ---- Syntax highlighting + copy ----
+    function escapeHtml(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+    function highlight(src) {
+      let s = escapeHtml(src);
+      const parts = [];
+      const mark = (cls, text) => {
+        parts.push(`<span class="tok-${cls}">${text}</span>`);
+        return `\u0001${String.fromCharCode(0xe000 + parts.length - 1)}\u0002`;
+      };
+      s = s.replace(/\/\/[^\n]*/g, (m) => mark('comment', m));
+      s = s.replace(/(['"`])(?:\\.|(?!\1)[^\\])*\1/g, (m) => mark('string', m));
+      s = s.replace(/\b\d+(?:\.\d+)?\b/g, (m) => mark('number', m));
+      s = s.replace(/\b(?:import|from|const|let|await|async|for|of|new|return|if|else|throw|export|default|try|catch|yield|function)\b/g,
+        (m) => `<span class="tok-keyword">${m}</span>`);
+      s = s.replace(/\b([A-Za-z_$][\w$]*)(?=\()/g, (m, name) => `<span class="tok-fn">${name}</span>`);
+      return s.replace(/\u0001([\ue000-\uf8ff])\u0002/g, (_, c) => parts[c.charCodeAt(0) - 0xe000]);
+    }
+    document.querySelectorAll('pre code').forEach((code) => {
+      const raw = code.textContent;
+      code.dataset.raw = raw;
+      code.innerHTML = highlight(raw);
+    });
+    updateFxCode();
+    updateExprTags();
+    updateLiveCode();
+    $('installCmd').dataset.raw = $('installCmd').textContent;
+    $('installCmd').addEventListener('click', async () => {
+      const el = $('installCmd');
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      try { await navigator.clipboard.writeText(el.dataset.raw); } catch {}
+      $('installCopied').hidden = false;
+      setTimeout(() => { $('installCopied').hidden = true; sel.removeAllRanges(); }, 1200);
+    });
+    $('copyQuick').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText($('quickCode').dataset.raw);
+        $('copyQuick').textContent = 'Copied';
+        setTimeout(() => { $('copyQuick').textContent = tr('copy'); }, 1200);
+      } catch { $('copyQuick').textContent = 'Select manually'; }
+    });
+    document.querySelectorAll('.copy').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText($(btn.dataset.code).dataset.raw);
+          btn.textContent = 'Copied';
+          setTimeout(() => { btn.textContent = tr('copy'); }, 1200);
+        } catch { btn.textContent = 'Select manually'; }
+      });
+    });
+    $('copyLive').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText($('liveCode').dataset.raw);
+        $('copyLive').textContent = 'Copied';
+        setTimeout(() => { $('copyLive').textContent = tr('copy'); }, 1200);
+      } catch { $('copyLive').textContent = 'Select manually'; }
+    });
+    $('copySkill').addEventListener('click', async () => {
+      try {
+        const text = await (await fetch('./SKILL.md')).text();
+        await navigator.clipboard.writeText(text);
+        $('copySkill').textContent = 'Copied SKILL.md';
+      } catch { $('copySkill').textContent = 'Could not copy'; }
+      setTimeout(() => { $('copySkill').textContent = 'Copy SKILL.md'; }, 1600);
+    });
+
+    // Load the selected voice automatically on page open.
+    performLoad();
+  </script>
+</body>
+</html>
