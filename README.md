@@ -20,7 +20,9 @@ This package is maintained separately from [`@suarify/kucing-tts`](https://www.n
 
 ## Try it
 
-Open the [HF 1M demo](https://huggingface.co/spaces/Suarify/kucing-tts-1m) to listen, or generate with the package below.
+[![Kucing TTS 1M demo](https://raw.githubusercontent.com/suarify/kucing-tts-1m-js/main/docs/screenshot-gh-1m.jpg)](https://suarify.github.io/kucing-tts-1m-js/)
+
+Open the [GitHub Pages demo](https://suarify.github.io/kucing-tts-1m-js/) or the [HF 1M demo](https://huggingface.co/spaces/Suarify/kucing-tts-1m) to type Malay text and listen in the browser.
 
 ### Sample audio
 
