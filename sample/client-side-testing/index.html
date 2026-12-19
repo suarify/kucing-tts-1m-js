@@ -457,13 +457,21 @@
       <section class="sketch-box" role="dialog" aria-modal="true" aria-labelledby="infoTitle" style="background:#fffdf6;max-width:680px;width:100%;max-height:88vh;overflow:auto;padding:20px 22px">
         <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
           <h2 id="infoTitle" class="font-heading" style="font-size:1.35rem;margin:0">1M vs 8M \u2014 stats</h2>
-          <button type="button" id="infoClose" aria-label="Close" style="font-size:1.3rem;line-height:1;background:none;border:none;cursor:pointer;color:#16303d">\u00d7</button>
+          <button type="button" id="infoClose" aria-label="Close" style="font-size:1.3rem;line-height:1;background:none;border:none;cursor:pointer;color:#16303d">×</button>
         </div>
         <div style="overflow-x:auto;margin-top:12px">
           <table style="width:100%;border-collapse:collapse;font-size:.92rem">
             <thead><tr><th style="text-align:left;padding:6px;border-bottom:2px solid #16303d" data-i18n="metric">Metric</th><th style="text-align:left;padding:6px;border-bottom:2px solid #16303d">Kucing 1M</th><th style="text-align:left;padding:6px;border-bottom:2px solid #16303d">Kucing 8M (0.2)</th></tr></thead>
             <tbody id="statsBody"></tbody>
           </table>
+        </div>
+        <div style="overflow-x:auto;margin-top:16px">
+          <table style="width:100%;border-collapse:collapse;font-size:.92rem">
+            <caption style="text-align:left;font-weight:bold;padding:0 0 8px" data-i18n="scicomCaption">Kucing TTS 1M vs 8M \u2014 measured benchmarks (Scicom Tiny Malaysian STT CER, lower is better)</caption>
+            <thead><tr><th style="text-align:left;padding:6px;border:1px solid #999" data-i18n="metric">Metric</th><th style="text-align:left;padding:6px;border:1px solid #999" data-i18n="col8m">8M original</th><th style="text-align:left;padding:6px;border:1px solid #999" data-i18n="colPilot">1M pilot</th><th style="text-align:left;padding:6px;border:1px solid #999" data-i18n="colV2">1M v2 (this page)</th></tr></thead>
+            <tbody id="scicomBody"></tbody>
+          </table>
+          <p class="text-sm" style="color:#496676;margin-top:8px" data-i18n="scicomNote"></p>
         </div>
         <h3 class="font-heading" style="margin:16px 0 6px;font-size:1.05rem" data-i18n="limitsTitle">Limits</h3>
         <ul id="limitsList" style="margin:0;padding-left:1.2rem;line-height:1.45"></ul>
@@ -515,6 +523,9 @@ const I18N = {
     couldNot: 'Could not generate speech', fullSentence: 'Please enter a full sentence.',
     footerNote: 'Speech is synthesized in your browser. The runtime, text frontend and optional clips are separate from the voice model. Expressions use pitch, timing and loudness controls. Check names, questions and numbers by ear.',
     statsTitle: '1M vs 8M \u2014 stats', metric: 'Metric', limitsTitle: 'Limits',
+    col8m: '8M original', colPilot: '1M pilot', colV2: '1M v2 (this page)',
+    scicomCaption: 'Kucing TTS 1M vs 8M \u2014 measured benchmarks (Scicom Tiny Malaysian STT CER, lower is better)',
+    scicomNote: 'Notes: CER from a tiny Malaysian STT transducer is a diagnostic proxy, not a listening test. The 34-sentence dev set includes spoken numbers that inflate both models (e.g. recognised as RM80 instead of words). Pitch spread = std of voiced pitch entering the vocoder on identical-token probes. 1M sizes exclude shared frontend/runtime and optional event clips.',
     statsNote: '*1M stored-element count counted locally from ONNX initializers. Local CER/WER: 11 sentences \u00d7 Elena+Omar, faster-whisper large-v3 (int8), currency sentence excluded (ASR writes RM12.50 as digits). Published 8M CER: Whisper large-v3, 40 held-out sentences (Elena). RTF: local single-thread median (Elena/Omar/Seri).',
   },
   bm: {
@@ -533,6 +544,9 @@ const I18N = {
     couldNot: 'Gagal menjana audio', fullSentence: 'Sila masukkan ayat penuh.',
     footerNote: 'Audio disintesis dalam pelayar anda. Runtime, frontend teks dan klip pilihan adalah berasingan daripada model suara. Ekspresi menggunakan kawalan pic, kelantangan dan masa. Semak nama, soalan dan nombor dengan telinga.',
     statsTitle: '1M lwn 8M \u2014 statistik', metric: 'Metrik', limitsTitle: 'Had',
+    col8m: '8M asal', colPilot: '1M perintis', colV2: '1M v2 (halaman ini)',
+    scicomCaption: 'Kucing TTS 1M lwn 8M \u2014 penanda aras diukur (CER STT Tiny Malaysian Scicom, lebih rendah lebih baik)',
+    scicomNote: 'Nota: CER daripada transduser STT Tiny Malaysian ialah proksi diagnostik, bukan ujian mendengar. Set pembangunan 34 ayat mengandungi nombor disebut yang menaikkan kedua-dua model (cth. dikenali sebagai RM80 dan bukan perkataan). Sebaran pic = std pic bersuara yang masuk ke vokoder pada probe token identik. Saiz 1M tidak termasuk frontend/runtime kongsi dan klip acara pilihan.',
     statsNote: '*Bilangan elemen tersimpan 1M dikira tempatan daripada pemula ONNX. CER/WER tempatan: 11 ayat \u00d7 Elena+Omar, faster-whisper large-v3 (int8), ayat mata wang dikecualikan (ASR menulis RM12.50 sebagai digit). CER 8M diterbitkan: Whisper large-v3, 40 ayat tertahan (Elena). RTF: median tempatan satu thread (Elena/Omar/Seri).',
   },
 };
@@ -556,6 +570,28 @@ const STAT_ROWS = {
     ['Kelajuan CPU, 1 thread (median tempatan)', '~27\u00d7 masa nyata', '~24\u00d7 masa nyata'],
     ['WASM pelayar', 'ms langsung dalam status', '~4.4\u00d7 (diterbitkan)'],
     ['Suara', '8 suara; tag + acara dalam 1 graf', '8 suara + 8 model ekspresi'],
+  ],
+};
+const SCICOM_ROWS = {
+  en: [
+    ['Seri CER \u2014 validation, 10 neutral sentences', '3.35%', '5.58%', '6.27%'],
+    ['Elena CER \u2014 validation, 10 neutral sentences', '5.69%', '7.95%', '7.67%'],
+    ['Seri CER \u2014 development, 34 neutral sentences', '10.13%', '17.82%', '13.18%'],
+    ['Elena CER \u2014 development, 34 neutral sentences', '11.55%', '21.07%', '19.33%'],
+    ['Seri pitch spread (predictor F0 std, Hz)', '38.1', '16.7', '31.6'],
+    ['Elena pitch spread (predictor F0 std, Hz)', '30.2', '13.6', '25.9'],
+    ['Model size per voice', '~8.5 MB', '~0.99 MB', '~0.999 MB'],
+    ['Six-voice mean CER (8 examples/voice)', '4.23% (source)', '7.34% (1M neutral)', '7.01% (1M expression)'],
+  ],
+  bm: [
+    ['Seri CER \u2014 pengesahan, 10 ayat neutral', '3.35%', '5.58%', '6.27%'],
+    ['Elena CER \u2014 pengesahan, 10 ayat neutral', '5.69%', '7.95%', '7.67%'],
+    ['Seri CER \u2014 pembangunan, 34 ayat neutral', '10.13%', '17.82%', '13.18%'],
+    ['Elena CER \u2014 pembangunan, 34 ayat neutral', '11.55%', '21.07%', '19.33%'],
+    ['Sebaran pic Seri (std F0 peramal, Hz)', '38.1', '16.7', '31.6'],
+    ['Sebaran pic Elena (std F0 peramal, Hz)', '30.2', '13.6', '25.9'],
+    ['Saiz model setiap suara', '~8.5 MB', '~0.99 MB', '~0.999 MB'],
+    ['Min CER enam suara (8 contoh/suara)', '4.23% (sumber)', '7.34% (1M neutral)', '7.01% (1M ekspresi)'],
   ],
 };
 const LIMIT_LINES = {
@@ -585,6 +621,19 @@ function renderStats() {
       td.textContent = cell; tr.appendChild(td);
     }
     tb.appendChild(tr);
+  }
+  const sb = $('#scicomBody');
+  if (sb) {
+    sb.innerHTML = '';
+    for (const row of SCICOM_ROWS[lang]) {
+      const tr = document.createElement('tr');
+      for (const cell of row) {
+        const td = document.createElement('td');
+        td.style.cssText = 'padding:6px;border:1px solid #999;vertical-align:top';
+        td.textContent = cell; tr.appendChild(td);
+      }
+      sb.appendChild(tr);
+    }
   }
   const ul = $('#limitsList'); ul.innerHTML = '';
   for (const line of LIMIT_LINES[lang]) { const li = document.createElement('li'); li.textContent = line; ul.appendChild(li); }

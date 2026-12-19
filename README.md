@@ -155,6 +155,21 @@ Derived from the Kucing 0.2 series: mixed-precision packing, shared timing/pitch
 
 Local check method: 11 general Malay sentences (currency-format sentence excluded because Whisper renders `RM12.50` as digits), Elena + Omar, transcribed with faster-whisper large-v3 (int8); CER/WER normalized for case/punctuation. Per voice (local): 1M Elena CER 9.7%/9.1%, WER 20.8%/14.3%; 1M Omar CER 15.5%/15.6%, WER 32.7%/28.6% (mean/median). Published 8M per-voice CER (40 sentences): Omar 16.78%/12.60%, Gary 24.97%/19.55% — ASR is biased against low/androgynous pitch, so listen as the primary gate. RTF above is single-thread ONNX Runtime median on this machine; browser speed varies by device. The 1M name is a file-size class (<1 MB per voice graph); the ~0.93M figure is a local initializer-element count, not an official parameter claim.
 
+### Scicom Tiny Malaysian STT benchmarks (additional)
+
+| Metric | 8M original | 1M pilot | 1M v2 (revised) |
+| --- | ---: | ---: | ---: |
+| Seri CER — validation, 10 neutral sentences | 3.35% | 5.58% | 6.27% |
+| Elena CER — validation, 10 neutral sentences | 5.69% | 7.95% | 7.67% |
+| Seri CER — development, 34 neutral sentences | 10.13% | 17.82% | 13.18% |
+| Elena CER — development, 34 neutral sentences | 11.55% | 21.07% | 19.33% |
+| Seri pitch spread (predictor F0 std, Hz) | 38.1 | 16.7 | 31.6 |
+| Elena pitch spread (predictor F0 std, Hz) | 30.2 | 13.6 | 25.9 |
+| Model size per voice | ~8.5 MB | ~0.99 MB | ~0.999 MB |
+| Six-voice mean CER (8 examples/voice) | 4.23% (source) | 7.34% (1M neutral) | 7.01% (1M expression) |
+
+Notes: CER from a tiny Malaysian STT transducer is a diagnostic proxy, not a listening test. The 34-sentence dev set includes spoken numbers that inflate both models (e.g. recognised as RM80 instead of words). Pitch spread = std of voiced pitch entering the vocoder on identical-token probes. 1M sizes exclude shared frontend/runtime and optional event clips. The models in this package are the 1M v2 (revised) graphs.
+
 Parameters and interface: 1M graphs expose per-token `speed`/`f0_scale`/`energy` ([T]) driven by the prosody contours in `src/prosody.js`; 8M standard graphs take scalar `speed` [1] (expression graphs add scalar `f0_scale`/`energy`). Both use the shared Malay G2P frontend (402-token chunk cap incl. boundary zeros, 24 kHz mono output). Model size excludes ONNX Runtime, frontend lexicons and event clips; inference memory is higher than file size.
 
 ## Known limitations
