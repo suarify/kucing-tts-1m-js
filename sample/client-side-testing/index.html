@@ -276,7 +276,7 @@
                 <span class="font-heading text-2xl sm:text-[1.7rem] font-bold tracking-tight text-[#16303d]">Suarify</span>
             </a>
 
-            <span class="flex flex-wrap items-center gap-x-4 gap-y-1 justify-end"><a href="https://github.com/suarify/kucing-tts-1m-js" class="wavy-underline text-lg text-[#1d7a74] hover:text-[#16303d]">GitHub</a><a href="https://www.npmjs.com/package/@suarify/kucing-tts-1m" class="wavy-underline text-lg text-[#1d7a74] hover:text-[#16303d]">npm</a><a href="https://huggingface.co/Suarify/kucing-tts-1m" class="wavy-underline text-lg text-[#1d7a74] hover:text-[#16303d]">Model files</a></span>
+            <span class="flex flex-wrap items-center gap-x-4 gap-y-1 justify-end"><a href="https://github.com/suarify/kucing-tts-1m-js" class="wavy-underline text-lg text-[#1d7a74] hover:text-[#16303d]">GitHub</a><a href="https://www.npmjs.com/package/@suarify/kucing-tts-1m" class="wavy-underline text-lg text-[#1d7a74] hover:text-[#16303d]">npm</a><a href="https://huggingface.co/Suarify/kucing-tts-1m" class="wavy-underline text-lg text-[#1d7a74] hover:text-[#16303d]">Model files</a><button type="button" id="infoBtn" aria-haspopup="dialog" title="1M vs 8M stats" style="width:30px;height:30px;border-radius:999px;border:2px solid #16303d;background:#fff;font-family:Georgia,serif;font-weight:700;color:#16303d;line-height:1">i</button><button type="button" id="langToggle" class="wavy-underline text-lg text-[#1d7a74] hover:text-[#16303d] font-bold" title="Bahasa Melayu / English">BM</button></span>
         </header>
 
         <!-- 2. Hero Section -->
@@ -284,7 +284,7 @@
             <h1 class="font-heading text-4xl sm:text-5xl md:text-6xl font-bold tracking-wide text-[#16303d] mb-3 leading-tight">
                 Kucing TTS <span class="text-[#1d7a74] inline-block -rotate-2">1M</span>
             </h1>
-            <p class="text-lg sm:text-xl text-[#385564] max-w-xl mx-auto">
+            <p class="text-lg sm:text-xl text-[#385564] max-w-xl mx-auto" data-i18n="heroSub">
                 Eight Malaysian Malay voices. Less than 1 MB per voice model.
             </p>
         </section>
@@ -292,7 +292,7 @@
         <!-- 3. Voice Selection -->
         <section class="mb-7">
             <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3 px-1">
-                <h2 class="font-heading text-xl sm:text-2xl font-bold text-[#16303d]">Choose a voice</h2>
+                <h2 class="font-heading text-xl sm:text-2xl font-bold text-[#16303d]" data-i18n="chooseVoice">Choose a voice</h2>
                 <span id="modelMeta" class="text-sm sm:text-base text-[#496676] tracking-wide">999,379 bytes · 24 kHz</span>
             </div>
 
@@ -327,7 +327,7 @@
 
             <!-- Quick-fill Prompt Pills -->
             <div class="flex flex-wrap items-center gap-2 mb-6">
-                <span class="text-base text-[#496676] mr-1">Try</span>
+                <span class="text-base text-[#496676] mr-1" data-i18n="tryLabel">Try</span>
                 <button type="button" data-preset="greeting" class="sketch-pill px-3.5 py-1 text-base bg-[#f8e9ee] text-[#16303d]">Greeting</button>
                 <button type="button" data-preset="question" class="sketch-pill px-3.5 py-1 text-base bg-[#e5f0f7] text-[#16303d]">Question</button>
                 <button type="button" data-preset="goodnews" class="sketch-pill px-3.5 py-1 text-base bg-[#e2f3ef] text-[#16303d]">Good news</button>
@@ -339,7 +339,7 @@
             <div class="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-7 items-center mb-5">
                 <!-- Expression Dropdown -->
                 <div class="md:col-span-4">
-                    <label for="expressionSelect" class="block text-base font-bold text-[#16303d] mb-1.5">Expression</label>
+                    <label for="expressionSelect" class="block text-base font-bold text-[#16303d] mb-1.5" data-i18n="expression">Expression</label>
                     <div class="relative">
                         <select id="expressionSelect" class="sketch-input w-full appearance-none px-4 py-2.5 pr-10 text-lg text-[#16303d] cursor-pointer bg-white"></select>
                         <svg class="w-5 h-5 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-[#16303d]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -351,7 +351,7 @@
                 <!-- Speed Slider -->
                 <div class="md:col-span-4">
                     <div class="flex items-center justify-between mb-2">
-                        <label for="speedSlider" class="text-base font-bold text-[#16303d]">Speed</label>
+                        <label for="speedSlider" class="text-base font-bold text-[#16303d]" data-i18n="speed">Speed</label>
                         <span id="speedValue" class="text-base text-[#1d7a74] font-bold tabular-nums">0.90×</span>
                     </div>
                     <input type="range" id="speedSlider" min="0.50" max="1.50" step="0.05" value="0.90" class="sketch-slider" style="--val: 40%;">
@@ -360,7 +360,7 @@
                 <!-- Intensity Slider -->
                 <div class="md:col-span-4">
                     <div class="flex items-center justify-between mb-2">
-                        <label for="intensitySlider" class="text-base font-bold text-[#16303d]">Intensity</label>
+                        <label for="intensitySlider" class="text-base font-bold text-[#16303d]" data-i18n="intensity">Intensity</label>
                         <span id="intensityValue" class="text-base text-[#1d7a74] font-bold tabular-nums">125%</span>
                     </div>
                     <input type="range" id="intensitySlider" min="50" max="150" step="5" value="125" class="sketch-slider" style="--val: 75%;">
@@ -371,7 +371,7 @@
             <div class="mb-6">
                 <button type="button" id="toggleTagsBtn" class="text-base text-[#1d7a74] hover:text-[#16303d] flex items-center gap-1.5 cursor-pointer transition-colors">
                     <span id="tagsArrow" class="inline-block transition-transform duration-200">▸</span>
-                    <span>Insert a sound or change style mid-sentence</span>
+                    <span data-i18n="insertTags">Insert a sound or change style mid-sentence</span>
                 </button>
                 <div id="tagsDrawer" class="hidden mt-3 flex flex-wrap gap-2 pl-4"></div>
             </div>
@@ -433,7 +433,7 @@
                     </button>
 
                     <button type="button" id="downloadBtn" class="wavy-underline text-base sm:text-lg text-[#1d7a74] hover:text-[#16303d] font-bold flex items-center gap-1 whitespace-nowrap cursor-pointer">
-                        <span>Download WAV</span>
+                        <span data-i18n="download">Download WAV</span>
                         <span>↓</span>
                     </button>
                 </div>
@@ -442,7 +442,7 @@
 
         <!-- 6. Footer -->
         <footer class="text-center px-4 pb-6">
-            <p class="text-sm sm:text-base text-[#496676] max-w-3xl mx-auto leading-relaxed">
+            <p class="text-sm sm:text-base text-[#496676] max-w-3xl mx-auto leading-relaxed" data-i18n="footerNote">
                 Speech is synthesized in your browser. The runtime, text frontend and optional clips are separate from the voice model.
                 Expressions use pitch, timing and loudness controls. Check names, questions and numbers by ear.
             </p>
@@ -452,6 +452,25 @@
 
     <!-- Custom Hand-Drawn Toast (no alert()) -->
     <audio id="player" preload="metadata" hidden></audio>
+    
+    <div id="infoModal" style="position:fixed;inset:0;z-index:60;background:rgba(22,48,61,.45);display:none;align-items:center;justify-content:center;padding:16px">
+      <section class="sketch-box" role="dialog" aria-modal="true" aria-labelledby="infoTitle" style="background:#fffdf6;max-width:680px;width:100%;max-height:88vh;overflow:auto;padding:20px 22px">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+          <h2 id="infoTitle" class="font-heading" style="font-size:1.35rem;margin:0">1M vs 8M \u2014 stats</h2>
+          <button type="button" id="infoClose" aria-label="Close" style="font-size:1.3rem;line-height:1;background:none;border:none;cursor:pointer;color:#16303d">\u00d7</button>
+        </div>
+        <div style="overflow-x:auto;margin-top:12px">
+          <table style="width:100%;border-collapse:collapse;font-size:.92rem">
+            <thead><tr><th style="text-align:left;padding:6px;border-bottom:2px solid #16303d" data-i18n="metric">Metric</th><th style="text-align:left;padding:6px;border-bottom:2px solid #16303d">Kucing 1M</th><th style="text-align:left;padding:6px;border-bottom:2px solid #16303d">Kucing 8M (0.2)</th></tr></thead>
+            <tbody id="statsBody"></tbody>
+          </table>
+        </div>
+        <h3 class="font-heading" style="margin:16px 0 6px;font-size:1.05rem" data-i18n="limitsTitle">Limits</h3>
+        <ul id="limitsList" style="margin:0;padding-left:1.2rem;line-height:1.45"></ul>
+        <p class="text-sm" style="color:#496676;margin-top:12px" data-i18n="statsNote"></p>
+      </section>
+    </div>
+
     <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none z-50 sketch-box px-5 py-2.5 bg-[#dff2ef] text-[#16303d] text-base sm:text-lg font-bold shadow-lg">
         Message
     </div>
@@ -478,6 +497,120 @@ const PRESETS = {
   reassure: ['Tak apa, kita cuba sekali lagi.', 'tenang'],
   laugh: ['[gembira] Wah, seronoknya! [ketawa] [reset] Jom kita pergi.', 'neutral'],
 };
+// UI language (EN/BM toggle). Speech text itself is always Malay; this only translates chrome.
+const I18N = {
+  en: {
+    heroSub: 'Eight Malaysian Malay voices. Less than 1 MB per voice model.',
+    chooseVoice: 'Choose a voice', whatShould: 'What should {name} say?', tryLabel: 'Try',
+    preset_greeting: 'Greeting', preset_question: 'Question', preset_goodnews: 'Good news', preset_reassure: 'Reassure', preset_laugh: 'Laugh',
+    expression: 'Expression', speed: 'Speed', intensity: 'Intensity',
+    insertTags: 'Insert a sound or change style mid-sentence',
+    generate: 'Generate speech', generating: 'Generating\u2026', download: 'Download WAV',
+    placeholder: 'Type something in Malay...',
+    ready: 'Ready. The first run downloads the voice.',
+    loadingName: 'Loading {name}\u2026',
+    rendered: '{name} \u00b7 {secs} s of audio \u00b7 {ms} ms to render',
+    errorPrefix: 'Error: ', generateFirst: 'Generate speech first', pressPlayAgain: 'Press play again',
+    readyPressPlay: 'Ready. Press play to listen.', enterText: 'Enter some Malay text',
+    couldNot: 'Could not generate speech', fullSentence: 'Please enter a full sentence.',
+    footerNote: 'Speech is synthesized in your browser. The runtime, text frontend and optional clips are separate from the voice model. Expressions use pitch, timing and loudness controls. Check names, questions and numbers by ear.',
+    statsTitle: '1M vs 8M \u2014 stats', metric: 'Metric', limitsTitle: 'Limits',
+    statsNote: '*1M stored-element count counted locally from ONNX initializers. Local CER/WER: 11 sentences \u00d7 Elena+Omar, faster-whisper large-v3 (int8), currency sentence excluded (ASR writes RM12.50 as digits). Published 8M CER: Whisper large-v3, 40 held-out sentences (Elena). RTF: local single-thread median (Elena/Omar/Seri).',
+  },
+  bm: {
+    heroSub: 'Lapan suara Bahasa Melayu Malaysia. Kurang daripada 1 MB untuk setiap model suara.',
+    chooseVoice: 'Pilih suara', whatShould: 'Apa yang {name} harus katakan?', tryLabel: 'Cuba',
+    preset_greeting: 'Salam', preset_question: 'Soalan', preset_goodnews: 'Berita baik', preset_reassure: 'Menenangkan', preset_laugh: 'Ketawa',
+    expression: 'Ekspresi', speed: 'Kelajuan', intensity: 'Intensiti',
+    insertTags: 'Sisipkan bunyi atau tukar gaya di tengah ayat',
+    generate: 'Jana audio', generating: 'Menjana\u2026', download: 'Muat turun WAV',
+    placeholder: 'Tulis sesuatu dalam Bahasa Melayu...',
+    ready: 'Sedia. Penggunaan pertama akan memuat turun suara ini.',
+    loadingName: 'Memuatkan {name}\u2026',
+    rendered: '{name} \u00b7 {secs} s audio \u00b7 {ms} ms untuk jana',
+    errorPrefix: 'Ralat: ', generateFirst: 'Jana audio dahulu', pressPlayAgain: 'Tekan main semula',
+    readyPressPlay: 'Sedia. Tekan main untuk dengar.', enterText: 'Masukkan teks Bahasa Melayu',
+    couldNot: 'Gagal menjana audio', fullSentence: 'Sila masukkan ayat penuh.',
+    footerNote: 'Audio disintesis dalam pelayar anda. Runtime, frontend teks dan klip pilihan adalah berasingan daripada model suara. Ekspresi menggunakan kawalan pic, kelantangan dan masa. Semak nama, soalan dan nombor dengan telinga.',
+    statsTitle: '1M lwn 8M \u2014 statistik', metric: 'Metrik', limitsTitle: 'Had',
+    statsNote: '*Bilangan elemen tersimpan 1M dikira tempatan daripada pemula ONNX. CER/WER tempatan: 11 ayat \u00d7 Elena+Omar, faster-whisper large-v3 (int8), ayat mata wang dikecualikan (ASR menulis RM12.50 sebagai digit). CER 8M diterbitkan: Whisper large-v3, 40 ayat tertahan (Elena). RTF: median tempatan satu thread (Elena/Omar/Seri).',
+  },
+};
+const STAT_ROWS = {
+  en: [
+    ['Model size per voice', '~0.999 MB', '~8.46 MB'],
+    ['Stored weight elements', '~0.93M (local count*)', '3.65M params (published)'],
+    ['CER \u2014 published (Elena, 40 sentences)', 'not published', '8.43% mean / 4.0% median'],
+    ['CER \u2014 local check (11 sentences, Elena+Omar)', '12.6% mean / 10.8% median', '7.8% mean / 7.2% median'],
+    ['WER \u2014 local check (same set)', '26.7% mean / 25.0% median', '17.8% mean / 14.3% median'],
+    ['CPU speed, 1 thread (local median)', '~27\u00d7 realtime', '~24\u00d7 realtime'],
+    ['Browser WASM', 'live ms in status below', '~4.4\u00d7 (published)'],
+    ['Voices', '8 speakers; tags + events in 1 graph', '8 speakers + 8 expression models'],
+  ],
+  bm: [
+    ['Saiz model setiap suara', '~0.999 MB', '~8.46 MB'],
+    ['Elemen pemberat tersimpan', '~0.93J (kiraan tempatan*)', '3.65J param (diterbitkan)'],
+    ['CER \u2014 diterbitkan (Elena, 40 ayat)', 'belum diterbitkan', '8.43% min / 4.0% median'],
+    ['CER \u2014 semakan tempatan (11 ayat, Elena+Omar)', '12.6% min / 10.8% median', '7.8% min / 7.2% median'],
+    ['WER \u2014 semakan tempatan (set sama)', '26.7% min / 25.0% median', '17.8% min / 14.3% median'],
+    ['Kelajuan CPU, 1 thread (median tempatan)', '~27\u00d7 masa nyata', '~24\u00d7 masa nyata'],
+    ['WASM pelayar', 'ms langsung dalam status', '~4.4\u00d7 (diterbitkan)'],
+    ['Suara', '8 suara; tag + acara dalam 1 graf', '8 suara + 8 model ekspresi'],
+  ],
+};
+const LIMIT_LINES = {
+  en: [
+    '1M quality is below 8M; numbers, names and questions need checking by ear.',
+    'Expression is designed prosody (pitch/energy/timing), not acted emotion.',
+    'Model size excludes ONNX Runtime, the G2P frontend and event clips.',
+  ],
+  bm: [
+    'Kualiti 1M lebih rendah daripada 8M; semak nombor, nama dan soalan dengan telinga.',
+    'Ekspresi ialah prosodi reka bentuk (pic/tenaga/masa), bukan emosi lakonan.',
+    'Saiz model tidak termasuk ONNX Runtime, frontend G2P dan klip acara.',
+  ],
+};
+let lang = new URLSearchParams(location.search).get('lang');
+if (lang !== 'bm' && lang !== 'en') { try { lang = localStorage.getItem('kucing1m-lang') || 'en'; } catch (e) { lang = 'en'; } }
+if (lang !== 'bm' && lang !== 'en') lang = 'en';
+function t(key) { return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key; }
+function renderStats() {
+  const tb = $('#statsBody'); if (!tb) return;
+  tb.innerHTML = '';
+  for (const [label, a, b] of STAT_ROWS[lang]) {
+    const tr = document.createElement('tr');
+    for (const cell of [label, a, b]) {
+      const td = document.createElement('td');
+      td.style.cssText = 'padding:6px;border-top:1px solid #d9e5ec;vertical-align:top';
+      td.textContent = cell; tr.appendChild(td);
+    }
+    tb.appendChild(tr);
+  }
+  const ul = $('#limitsList'); ul.innerHTML = '';
+  for (const line of LIMIT_LINES[lang]) { const li = document.createElement('li'); li.textContent = line; ul.appendChild(li); }
+}
+function applyLang() {
+  document.documentElement.lang = lang === 'bm' ? 'ms' : 'en';
+  document.querySelectorAll('[data-i18n]').forEach((el) => { const v = t(el.dataset.i18n); if (v) el.textContent = v; });
+  document.querySelectorAll('[data-preset]').forEach((b) => { b.textContent = t('preset_' + b.dataset.preset); });
+  const meta = VOICES.find((x) => x.key === voice);
+  if (meta) $('#promptLabel').textContent = t('whatShould').replace('{name}', meta.name);
+  $('#speechText').placeholder = t('placeholder');
+  $('#langToggle').textContent = lang === 'bm' ? 'EN' : 'BM';
+  $('#infoBtn').title = t('statsTitle');
+  $('#infoTitle').textContent = t('statsTitle');
+  if (!$('#generateBtn').disabled) $('#generateText').textContent = t('generate');
+  if (!samples) $('#statusMeta').textContent = t('ready');
+  try { localStorage.setItem('kucing1m-lang', lang); } catch (e) {}
+  renderStats();
+}
+$('#langToggle').onclick = () => { lang = lang === 'bm' ? 'en' : 'bm'; applyLang(); };
+function openInfo() { renderStats(); $('#infoModal').style.display = 'flex'; }
+function closeInfo() { $('#infoModal').style.display = 'none'; }
+$('#infoBtn').onclick = openInfo;
+$('#infoClose').onclick = closeInfo;
+$('#infoModal').addEventListener('click', (e) => { if (e.target.id === 'infoModal') closeInfo(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeInfo(); });
 let voice = 'elena', samples = null, blobUrl = null, activeBtn = null;
 const audio = $('#player');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -501,11 +634,11 @@ function resetAudio() {
 function choose(v, btn) {
   resetAudio(); talk(false);
   voice = v; activeBtn = btn;
-  document.querySelectorAll('#voiceGrid > button').forEach((b) => b.classList.toggle('active', b === btn));
+  document.querySelectorAll('#voiceGrid > button').forEach((b) => { b.classList.toggle('active', b === btn); b.setAttribute('aria-pressed', String(b === btn)); });
   const meta = VOICES.find((x) => x.key === v);
-  $('#promptLabel').textContent = 'What should ' + meta.name + ' say?';
+  $('#promptLabel').textContent = t('whatShould').replace('{name}', meta.name);
   $('#modelMeta').textContent = meta.bytes + ' \u00b7 24 kHz';
-  $('#statusMeta').textContent = 'Ready. The first run downloads the voice.';
+  $('#statusMeta').textContent = t('ready');
 }
 for (const v of VOICES) {
   const b = document.createElement('button');
@@ -601,8 +734,8 @@ audio.onpause = () => { setPlayIcon(false); talk(false); updateTime(); };
 audio.onended = () => { setPlayIcon(false); talk(false); updateTime(); };
 audio.ontimeupdate = updateTime;
 $('#playPauseBtn').onclick = () => {
-  if (!samples) { toast('Generate speech first'); return; }
-  if (audio.paused) audio.play().catch(() => toast('Press play again'));
+  if (!samples) { toast(t('generateFirst')); return; }
+  if (audio.paused) audio.play().catch(() => toast(t('pressPlayAgain')));
   else audio.pause();
 };
 $('#waveformContainer').onclick = (e) => {
@@ -616,18 +749,19 @@ $('#muteBtn').onclick = () => {
   $('#volOffSvg').classList.toggle('hidden', !audio.muted);
 };
 $('#downloadBtn').onclick = () => {
-  if (!blobUrl) { toast('Generate speech first'); return; }
+  if (!blobUrl) { toast(t('generateFirst')); return; }
   const a = document.createElement('a');
   a.href = blobUrl; a.download = 'kucing-tts-1m-' + voice + '.wav';
   document.body.appendChild(a); a.click(); a.remove();
 };
 async function generateAndPlay() {
   const line = $('#speechText').value.trim();
-  if (!line) { toast('Enter some Malay text'); $('#speechText').focus(); return; }
+  if (!line) { toast(t('enterText')); $('#speechText').focus(); return; }
   const btn = $('#generateBtn'); const label = $('#generateText');
-  btn.disabled = true; label.textContent = 'Generating\u2026';
+  btn.disabled = true; label.textContent = t('generating');
+  document.querySelectorAll('#voiceGrid > button').forEach((b) => { b.disabled = true; });
   const meta = VOICES.find((x) => x.key === voice);
-  $('#statusMeta').textContent = 'Loading ' + meta.name + '\u2026';
+  $('#statusMeta').textContent = t('loadingName').replace('{name}', meta.name);
   try {
     await new Promise((r) => requestAnimationFrame(r));
     const t0 = performance.now();
@@ -636,22 +770,26 @@ async function generateAndPlay() {
       speed: Number($('#speedSlider').value),
       amount: Number($('#intensitySlider').value) / 100,
     });
-    if (!out.samples || !out.samples.length) throw new Error('Please enter a full sentence.');
+    if (!out.samples || !out.samples.length) throw new Error(t('fullSentence'));
     samples = out.samples;
     if (blobUrl) URL.revokeObjectURL(blobUrl);
     blobUrl = URL.createObjectURL(out.blob);
     audio.src = blobUrl; audio.load();
     const secs = samples.length / 24000;
-    $('#statusMeta').textContent = meta.name + ' \u00b7 ' + secs.toFixed(2) + ' s of audio \u00b7 ' + Math.round(performance.now() - t0) + ' ms to render';
+    $('#statusMeta').textContent = t('rendered').replace('{name}', meta.name).replace('{secs}', secs.toFixed(2)).replace('{ms}', Math.round(performance.now() - t0));
     updateTime();
-    try { await audio.play(); } catch (e) { toast('Ready. Press play to listen.'); }
+    try { await audio.play(); } catch (e) { toast(t('readyPressPlay')); }
   } catch (e) {
-    $('#statusMeta').textContent = 'Error: ' + (e.message || e);
-    toast('Could not generate speech');
+    $('#statusMeta').textContent = t('errorPrefix') + (e.message || e);
+    toast(t('couldNot'));
     console.error(e);
-  } finally { btn.disabled = false; label.textContent = 'Generate speech'; }
+  } finally {
+    btn.disabled = false; label.textContent = t('generate');
+    document.querySelectorAll('#voiceGrid > button').forEach((b) => { b.disabled = false; });
+  }
 }
 $('#generateBtn').onclick = generateAndPlay;
+applyLang();
 drawWave(0);
 window.addEventListener('resize', () => drawWave(audio.duration ? audio.currentTime / audio.duration : 0));
 </script>

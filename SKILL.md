@@ -89,8 +89,12 @@ import { checkOnnxRuntime } from '@suarify/kucing-tts-1m';
 const r = await checkOnnxRuntime(); // { ok, info, error?, suggestion? }
 ```
 
-## Limits
+## Limits and 1M vs 8M stats
 
 - Synthetic speech: disclose to listeners.
 - Occasional missing/changed words, especially short questions; expression can sound exaggerated. Verify names/numbers by ear.
 - Quality is below the 8 MB `@suarify/kucing-tts`; use that when size is secondary.
+- Local check (11 sentences, Elena+Omar, faster-whisper large-v3 int8; currency sentence excluded): 1M CER 12.6% mean / 10.8% median, WER 26.7% / 25.0%; 8M CER 7.8% / 7.2%, WER 17.8% / 14.3%. Published 8M Elena CER (40 held-out, Whisper large-v3): 8.43% mean / 4.0% median; 1M CER/WER are not published on that set.
+- Speed (local, 1 thread median Elena/Omar/Seri): 1M ~27× realtime, 8M ~24× realtime. Model size ~0.999 MB vs ~8.46 MB per voice; published 8M inference params 3.65M, 1M stored elements ~0.93M (local graph count).
+- Browsers run 1M graphs on WASM today (compact Conv layers are rejected by current WebGPU kernels).
+- Model size excludes ONNX Runtime, G2P frontend and event clips; inference memory is higher than file size.

@@ -1,6 +1,6 @@
 {
   "name": "@suarify/kucing-tts-1m",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Kucing TTS 1M — sub-1 MB offline Malay (Bahasa Melayu) text-to-speech for browsers and Node.js. Eight voices, expression prosody tags and event clips, built-in G2P, powered by Suarify ONNX models.",
   "type": "module",
   "main": "./src/index.js",

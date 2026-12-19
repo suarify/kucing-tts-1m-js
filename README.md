@@ -140,11 +140,32 @@ Node 20+ with the bundled `onnxruntime-node` dependency. Browsers use `onnxrunti
 
 Derived from the Kucing 0.2 series: mixed-precision packing, shared timing/pitch predictor, voice-specific compact decoder. The model repo card lists per-voice checksums (`voices.json`) and sources (`SOURCES.txt`).
 
+### 1M vs 8M comparison
+
+| Metric | Kucing 1M (this package) | Kucing 8M 0.2 |
+| --- | --- | --- |
+| Model size per voice | ~0.999 MB (999,379–999,510 bytes) | ~8.46 MB (8.06 MiB) |
+| Stored weight elements | ~0.93M (counted locally from ONNX initializers) | 3.65M inference params (published); ~7.87M stored elements incl. constants |
+| Voices | 8 speakers, 1 graph each; expression via prosody tags + event clips | 8 speakers + 8 expression variants (16 model ids) |
+| CER — published (Elena, Whisper large-v3, 40 held-out) | not published | 8.43% mean / 4.0% median |
+| CER — local check (11 sentences, Elena+Omar) | 12.6% mean / 10.8% median | 7.8% mean / 7.2% median |
+| WER — local check (same set) | 26.7% mean / 25.0% median | 17.8% mean / 14.3% median |
+| CPU speed, 1 thread (local median, Elena/Omar/Seri) | ~27× realtime | ~24× realtime |
+| Browser WASM | device-dependent (demo status shows live render ms) | ~4.4× realtime (published, Elena) |
+
+Local check method: 11 general Malay sentences (currency-format sentence excluded because Whisper renders `RM12.50` as digits), Elena + Omar, transcribed with faster-whisper large-v3 (int8); CER/WER normalized for case/punctuation. Per voice (local): 1M Elena CER 9.7%/9.1%, WER 20.8%/14.3%; 1M Omar CER 15.5%/15.6%, WER 32.7%/28.6% (mean/median). Published 8M per-voice CER (40 sentences): Omar 16.78%/12.60%, Gary 24.97%/19.55% — ASR is biased against low/androgynous pitch, so listen as the primary gate. RTF above is single-thread ONNX Runtime median on this machine; browser speed varies by device. The 1M name is a file-size class (<1 MB per voice graph); the ~0.93M figure is a local initializer-element count, not an official parameter claim.
+
+Parameters and interface: 1M graphs expose per-token `speed`/`f0_scale`/`energy` ([T]) driven by the prosody contours in `src/prosody.js`; 8M standard graphs take scalar `speed` [1] (expression graphs add scalar `f0_scale`/`energy`). Both use the shared Malay G2P frontend (402-token chunk cap incl. boundary zeros, 24 kHz mono output). Model size excludes ONNX Runtime, frontend lexicons and event clips; inference memory is higher than file size.
+
 ## Known limitations
 
-- Occasional missing/changed words, especially short questions; expression can sound exaggerated. Check names, numbers and customer-facing prompts by ear.
-- Shorter/earlier releases measure worse than the 8 MB models in the model-card listening checks — use `@suarify/kucing-tts` when quality matters more than size.
+- **Intelligibility:** the 1M models measure worse than 8M in the local check above (CER 12.6% vs 7.8%, WER 26.7% vs 17.8%). Occasional missing/changed words, especially short questions. Expression can sound exaggerated. Check names, numbers and customer-facing prompts by ear.
+- Long or rare words, names, acronyms and English loanwords can be mispronounced because the G2P is rule based; there is no published code-switch score for 1M.
+- Expression is designed prosody (pitch/energy/timing curves), not acted emotion; event tags insert recordings and do not improve clarity.
+- Browsers currently run 1M graphs on WASM (compact Conv layers are rejected by current WebGPU kernels); on slower devices the ~1 MB download saving can be offset by WASM speed.
 - Other languages and cross-language speech are not validated.
 - Synthetic speech should be disclosed to listeners.
+
+Mitigations: prefer Elena for intelligibility, keep sentences short, spell names the way they should be read, use speed 0.9–1.0, and use `@suarify/kucing-tts` (8 MB) when quality matters more than download size.
 
 Built by [Suarify](https://suarify.my). See [NOTICE](NOTICE) for credits and terms.
