@@ -534,9 +534,11 @@ $('#toggleTagsBtn').onclick = () => {
   $('#tagsArrow').style.transform = open ? 'rotate(90deg)' : '';
 };
 document.querySelectorAll('[data-preset]').forEach((b) => {
-  b.onclick = () => {
+  b.onclick = async () => {
+    if ($('#generateBtn').disabled) return;
     const [line, style] = PRESETS[b.dataset.preset];
     $('#speechText').value = line; $('#expressionSelect').value = style; countChars(); resetAudio();
+    await generateAndPlay();
   };
 });
 function sliderFill(el) {
@@ -566,7 +568,8 @@ function drawWave(progress = 0) {
   const W = Math.round(box.width * dpr), H = Math.round(box.height * dpr);
   if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
   const x = c.getContext('2d'); x.clearRect(0, 0, W, H);
-  x.lineWidth = Math.max(1.5 * dpr, 1); x.lineCap = 'round';
+  const playingNow = !audio.paused && !audio.ended;
+  x.lineWidth = (playingNow ? 4.5 : 2) * dpr; x.lineCap = 'round';
   const bars = Math.max(24, Math.floor(W / (9 * dpr)));
   for (let i = 0; i < bars; i++) {
     let peak = 0.08;
@@ -576,7 +579,7 @@ function drawWave(progress = 0) {
     } else {
       peak = 0.25 + 0.55 * Math.abs(Math.sin(i * 1.7) * Math.sin(i * 0.43 + 1));
     }
-    const h = peak * (H - 10 * dpr), cx = (i + 0.5) * (W / bars), cy = H / 2;
+    const h = Math.min(H - 8 * dpr, peak * (H - 10 * dpr) * (playingNow ? 1.18 : 1)), cx = (i + 0.5) * (W / bars), cy = H / 2;
     x.strokeStyle = (i / bars <= progress) ? '#1d7a74' : 'rgba(22,48,61,0.55)';
     x.beginPath(); x.moveTo(cx, cy - h / 2); x.lineTo(cx, cy + h / 2); x.stroke();
     x.beginPath(); x.moveTo(cx, cy - h / 2);
@@ -593,8 +596,8 @@ function setPlayIcon(playing) {
   $('#playSvg').classList.toggle('hidden', playing);
   $('#pauseSvg').classList.toggle('hidden', !playing);
 }
-audio.onplaying = () => { setPlayIcon(true); talk(true); };
-audio.onpause = () => { setPlayIcon(false); talk(false); };
+audio.onplaying = () => { setPlayIcon(true); talk(true); updateTime(); };
+audio.onpause = () => { setPlayIcon(false); talk(false); updateTime(); };
 audio.onended = () => { setPlayIcon(false); talk(false); updateTime(); };
 audio.ontimeupdate = updateTime;
 $('#playPauseBtn').onclick = () => {
@@ -618,7 +621,7 @@ $('#downloadBtn').onclick = () => {
   a.href = blobUrl; a.download = 'kucing-tts-1m-' + voice + '.wav';
   document.body.appendChild(a); a.click(); a.remove();
 };
-$('#generateBtn').onclick = async () => {
+async function generateAndPlay() {
   const line = $('#speechText').value.trim();
   if (!line) { toast('Enter some Malay text'); $('#speechText').focus(); return; }
   const btn = $('#generateBtn'); const label = $('#generateText');
@@ -647,7 +650,8 @@ $('#generateBtn').onclick = async () => {
     toast('Could not generate speech');
     console.error(e);
   } finally { btn.disabled = false; label.textContent = 'Generate speech'; }
-};
+}
+$('#generateBtn').onclick = generateAndPlay;
 drawWave(0);
 window.addEventListener('resize', () => drawWave(audio.duration ? audio.currentTime / audio.duration : 0));
 </script>
