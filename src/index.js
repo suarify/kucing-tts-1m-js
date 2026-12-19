@@ -134,7 +134,7 @@ export async function loadTTS(options = {}) {
   const key = JSON.stringify([id, voice, device, dtype, local, modelRoot ?? null]);
   let pending = instances.get(key);
   if (!pending) {
-    pending = Kucing.load({ model: id, device, dtype, local, modelRoot, sessionOptions, progressCallback, g2p });
+    pending = Kucing.load({ model: id, voice, device, dtype, local, modelRoot, sessionOptions, progressCallback, g2p });
     instances.set(key, pending);
     pending.catch(() => instances.delete(key));
   }
