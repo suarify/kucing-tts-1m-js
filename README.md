@@ -138,7 +138,7 @@ Node 20+ with the bundled `onnxruntime-node` dependency. Browsers use `onnxrunti
 | Runtime | onnxruntime-web (browser), onnxruntime-node (Node) |
 | Voices | 8 speakers + prosody styles + 4 event clips per voice |
 
-Derived from the Kucing 0.2 series: mixed-precision packing, shared timing/pitch predictor, voice-specific compact decoder. The model repo card lists per-voice checksums (`voices.json`) and sources (`SOURCES.txt`).
+Mixed-precision packing, shared timing/pitch predictor, voice-specific compact decoder. The model repo card lists per-voice checksums (`voices.json`).
 
 ### 1M vs 8M comparison
 
@@ -157,7 +157,7 @@ Local check method: 11 general Malay sentences (currency-format sentence exclude
 
 ### Scicom Tiny Malaysian STT benchmarks (additional)
 
-| Metric | 8M original | 1M pilot | 1M v2 (revised) |
+| Metric | 8M model | 1M pilot | 1M v2 (revised) |
 | --- | ---: | ---: | ---: |
 | Seri CER — validation, 10 neutral sentences | 3.35% | 5.58% | 6.27% |
 | Elena CER — validation, 10 neutral sentences | 5.69% | 7.95% | 7.67% |
@@ -166,7 +166,7 @@ Local check method: 11 general Malay sentences (currency-format sentence exclude
 | Seri pitch spread (predictor F0 std, Hz) | 38.1 | 16.7 | 31.6 |
 | Elena pitch spread (predictor F0 std, Hz) | 30.2 | 13.6 | 25.9 |
 | Model size per voice | ~8.5 MB | ~0.99 MB | ~0.999 MB |
-| Six-voice mean CER (8 examples/voice) | 4.23% (source) | 7.34% (1M neutral) | 7.01% (1M expression) |
+| Six-voice mean CER (8 examples/voice) | 4.23% (8M) | 7.34% (1M neutral) | 7.01% (1M expression) |
 
 Notes: CER from a tiny Malaysian STT transducer is a diagnostic proxy, not a listening test. The 34-sentence dev set includes spoken numbers that inflate both models (e.g. recognised as RM80 instead of words). Pitch spread = std of voiced pitch entering the vocoder on identical-token probes. 1M sizes exclude shared frontend/runtime and optional event clips. The models in this package are the 1M v2 (revised) graphs.
 
